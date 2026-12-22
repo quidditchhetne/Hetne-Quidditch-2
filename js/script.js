@@ -136,6 +136,20 @@ document.querySelectorAll("[data-house]").forEach(button => {
 
     document.getElementById("houseDescription").textContent =
       house[1];
+     
+document.getElementById("houseImage").src = house[2];
+document.getElementById("houseMotto").textContent = house[5];
+
+document.getElementById("houseDetail").style.setProperty(
+    "--house-primary",
+    house[3]
+);
+
+document.getElementById("houseDetail").style.setProperty(
+    "--house-secondary",
+    house[4]
+);
+
 
     document.getElementById("houseDetail").hidden = false;
 

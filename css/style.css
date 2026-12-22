@@ -776,3 +776,47 @@ tr:hover td {
     object-fit: contain;
     object-position: left center;
 }
+
+
+/* =================================
+   AJUSTES DE CABECERA Y PORTADA
+   ================================= */
+
+/* LOGO HETNE */
+.topbar .brand {
+    width: 340px;
+    min-width: 280px;
+    display: flex;
+    align-items: center;
+}
+
+.topbar .brand img {
+    display: block;
+    width: 100%;
+    height: 75px;
+    max-height: none;
+    object-fit: contain;
+    object-position: left center;
+}
+
+/* ELIMINAR FRANJA SOBRE EL ESTADIO */
+#inicio,
+.page#inicio {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+
+#inicio > section,
+#inicio .hero {
+    margin-top: 0 !important;
+}
+
+#inicio > section:first-child {
+    padding-top: 0 !important;
+}
+
+#inicio .hero {
+    min-height: 640px;
+    background-position: center center;
+    background-size: cover;
+}

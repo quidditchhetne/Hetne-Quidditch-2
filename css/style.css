@@ -1007,3 +1007,77 @@ tr:hover td {
 #page-inicio .heading-line {
     display: none;
 }
+
+
+/* =====================================
+   HETNE - CABECERA HORIZONTAL
+   ===================================== */
+
+.topbar {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 30px;
+    min-height: 100px;
+    padding: 12px 35px;
+}
+
+.topbar .brand {
+    flex: 0 0 250px;
+    width: 250px !important;
+    min-width: 0 !important;
+}
+
+.topbar .brand img {
+    width: 100% !important;
+    height: 75px !important;
+    object-fit: contain;
+}
+
+.topbar .main-nav {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 1;
+    gap: clamp(12px, 1.8vw, 28px);
+    margin-left: auto;
+}
+
+.topbar .main-nav a {
+    white-space: nowrap;
+    font-size: 11px;
+}
+
+.topbar .menu-toggle {
+    display: none;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 900px) {
+    .topbar {
+        flex-wrap: wrap;
+        padding: 12px 18px;
+    }
+
+    .topbar .brand {
+        flex: 1;
+    }
+
+    .topbar .menu-toggle {
+        display: block;
+    }
+
+    .topbar .main-nav {
+        display: none !important;
+        flex-direction: column !important;
+        align-items: flex-start;
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .topbar .main-nav.open {
+        display: flex !important;
+    }
+}

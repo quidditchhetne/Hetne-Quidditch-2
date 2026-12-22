@@ -747,3 +747,18 @@ tr:hover td {
     }
 
 }
+
+
+/* AJUSTE DE PORTADA: ELIMINAR FRANJA SUPERIOR */
+
+#inicio {
+    padding-top: 0 !important;
+}
+
+#inicio .hero {
+    margin-top: 0;
+    min-height: 640px;
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}

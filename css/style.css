@@ -762,3 +762,17 @@ tr:hover td {
     background-size: cover;
     background-repeat: no-repeat;
 }
+
+
+.brand {
+    display: flex;
+    align-items: center;
+    width: 260px;
+}
+
+.brand img {
+    width: 100%;
+    max-height: 65px;
+    object-fit: contain;
+    object-position: left center;
+}

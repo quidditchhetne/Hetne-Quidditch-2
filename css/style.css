@@ -820,3 +820,33 @@ tr:hover td {
     background-position: center center;
     background-size: cover;
 }
+
+
+/* CORRECCIÓN DEFINITIVA DE LA PORTADA */
+
+#page-inicio {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+
+#page-inicio .hero {
+    margin-top: 0 !important;
+    min-height: 640px;
+    background-position: center center;
+    background-size: cover;
+}
+
+/* LOGO SUPERIOR MÁS GRANDE */
+
+.topbar .brand {
+    width: 400px !important;
+    min-width: 350px;
+}
+
+.topbar .brand img {
+    width: 100% !important;
+    height: 85px !important;
+    max-height: none !important;
+    object-fit: contain;
+    object-position: left center;
+}

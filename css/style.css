@@ -1295,3 +1295,25 @@ tr:hover td {
     transform: translateX(-4px);
     box-shadow: 0 5px 22px rgba(201,163,78,.35);
 }
+
+
+/* CABECERA SIN FOTOGRAFÍA TEMPORALMENTE */
+
+#houseDetail .house-hero > img {
+    display: none;
+}
+
+#houseDetail .house-hero {
+    background:
+        radial-gradient(
+            ellipse at 75% 20%,
+            color-mix(in srgb, var(--house-secondary) 18%, transparent),
+            transparent 45%
+        ),
+        linear-gradient(
+            125deg,
+            color-mix(in srgb, var(--house-primary) 75%, #080808),
+            #101010 85%
+        );
+    min-height: 340px;
+}

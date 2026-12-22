@@ -83,29 +83,45 @@ menuToggle.addEventListener("click", () => {
    EQUIPOS
 ===================================== */
 
+
 const houseData = {
+    gryffindor: [
+        "Gryffindor",
+        "Rojo profundo y oro. Valor y determinación.",
+        "assets/equipo-gryffindor.jpg",
+        "#7A1721",
+        "#C9A34E",
+        "VALOR · DETERMINACIÓN · LEALTAD"
+    ],
 
-  gryffindor: [
-    "Gryffindor",
-    "Rojo y dorado · Valor y determinación."
-  ],
+    slytherin: [
+        "Slytherin",
+        "Verde oscuro y plata. Ambición y astucia.",
+        "assets/equipo-slytherin.jpg",
+        "#174C3A",
+        "#BFC5C4",
+        "AMBICIÓN · ASTUCIA · GRANDEZA"
+    ],
 
-  slytherin: [
-    "Slytherin",
-    "Verde y plateado · Ambición y astucia."
-  ],
+    ravenclaw: [
+        "Ravenclaw",
+        "Azul noche y plata. Sabiduría e ingenio.",
+        "assets/equipo-ravenclaw.jpg",
+        "#263D60",
+        "#B9C5D5",
+        "SABIDURÍA · INGENIO · CREATIVIDAD"
+    ],
 
-  ravenclaw: [
-    "Ravenclaw",
-    "Azul y plateado · Sabiduría e ingenio."
-  ],
-
-  hufflepuff: [
-    "Hufflepuff",
-    "Amarillo y negro · Lealtad y constancia."
-  ]
-
+    hufflepuff: [
+        "Hufflepuff",
+        "Amarillo antiguo y negro. Lealtad y constancia.",
+        "assets/equipo-hufflepuff.jpg",
+        "#D1AA35",
+        "#171717",
+        "LEALTAD · CONSTANCIA · JUSTICIA"
+    ]
 };
+
 
 document.querySelectorAll("[data-house]").forEach(button => {
 

@@ -968,3 +968,42 @@ tr:hover td {
         min-height: 280px;
     }
 }
+
+
+/* ENCABEZADO DEL UNIVERSO DEL QUIDDITCH */
+
+#page-inicio .section-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 35px 0 30px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid rgba(168,139,82,.35);
+}
+
+#page-inicio .section-heading .eyebrow {
+    color: #b79a5a;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+#page-inicio .section-heading h2 {
+    color: #d2b77b;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(25px, 3vw, 36px);
+    letter-spacing: 1px;
+    line-height: 1.3;
+}
+
+#page-inicio .section-description {
+    color: #aaa49a;
+    font-size: 13px;
+    max-width: 650px;
+}
+
+#page-inicio .heading-line {
+    display: none;
+}

@@ -152,6 +152,8 @@ document.getElementById("houseDetail").style.setProperty(
 
 
     document.getElementById("houseDetail").hidden = false;
+   document.querySelector(".house-grid").hidden = true;
+   document.querySelector("#page-equipos .page-intro").hidden = true;
 
     document.getElementById("houseDetail").scrollIntoView({
       behavior: "smooth",
@@ -168,7 +170,11 @@ document.getElementById("closeHouse").addEventListener(
   "click",
   () => {
 
-    document.getElementById("houseDetail").hidden = true;
+    
+document.getElementById("houseDetail").hidden = true;
+document.querySelector(".house-grid").hidden = false;
+document.querySelector("#page-equipos .page-intro").hidden = false;
+
 
   }
 );

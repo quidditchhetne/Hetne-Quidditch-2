@@ -1317,3 +1317,168 @@ tr:hover td {
         );
     min-height: 340px;
 }
+
+
+/* =====================================
+   EQUIPOS — REDISEÑO DE LAS CUATRO CASAS
+===================================== */
+
+#page-equipos .page-intro {
+    margin-bottom: 35px;
+}
+
+#page-equipos .page-intro .eyebrow {
+    color: #c9a75b;
+    letter-spacing: 3px;
+    font-size: 11px;
+}
+
+#page-equipos .page-intro h1 {
+    font-family: "Cinzel", serif;
+    font-size: clamp(32px, 4vw, 48px);
+    color: #e8d4a0;
+    margin: 12px 0;
+}
+
+#page-equipos .page-intro p {
+    color: #aaa39a;
+    font-size: 14px;
+}
+
+/* Distribución de las casas */
+
+#page-equipos .house-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* Tarjetas */
+
+#page-equipos .house-card {
+    position: relative;
+    min-height: 310px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    overflow: hidden;
+    border: 1px solid rgba(201, 167, 91, .35);
+    transition: transform .35s ease, border-color .35s ease;
+}
+
+#page-equipos .house-card:hover {
+    transform: translateY(-6px);
+    border-color: #d7b86d;
+}
+
+/* Decoración de fondo */
+
+#page-equipos .house-card::after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    right: -65px;
+    top: -65px;
+    border: 1px solid rgba(230, 205, 150, .12);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 18px rgba(230, 205, 150, .025),
+        0 0 0 38px rgba(230, 205, 150, .02);
+    pointer-events: none;
+}
+
+#page-equipos .house-symbol {
+    position: relative;
+    z-index: 1;
+    font-size: 48px;
+    margin-bottom: 24px;
+    filter: drop-shadow(0 3px 12px rgba(0,0,0,.4));
+}
+
+#page-equipos .house-card .eyebrow {
+    position: relative;
+    z-index: 1;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+#page-equipos .house-card h2 {
+    position: relative;
+    z-index: 1;
+    font-family: "Cinzel", serif;
+    font-size: 29px;
+    margin: 10px 0;
+    color: #f1e7d2;
+}
+
+#page-equipos .house-card p {
+    position: relative;
+    z-index: 1;
+    color: #d0c8ba;
+    margin-bottom: 22px;
+}
+
+/* Botones */
+
+#page-equipos .house-card .outline-btn {
+    position: relative;
+    z-index: 2;
+    width: auto;
+    min-width: 150px;
+    padding: 12px 22px;
+    color: #e5c987;
+    background: rgba(10, 10, 10, .45);
+    border: 1px solid rgba(215, 184, 109, .65);
+    font-family: "Cinzel", serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+#page-equipos .house-card .outline-btn:hover {
+    color: #15110a;
+    background: #d7b86d;
+}
+
+/* Colores individuales */
+
+#page-equipos .house-card.gryffindor {
+    background:
+        linear-gradient(145deg, rgba(91, 24, 27, .88), #171010 90%);
+    border-bottom: 3px solid #a43c36;
+}
+
+#page-equipos .house-card.slytherin {
+    background:
+        linear-gradient(145deg, rgba(20, 67, 51, .85), #0c1511 90%);
+    border-bottom: 3px solid #9aaba0;
+}
+
+#page-equipos .house-card.ravenclaw {
+    background:
+        linear-gradient(145deg, rgba(29, 55, 83, .88), #10151e 90%);
+    border-bottom: 3px solid #849db8;
+}
+
+#page-equipos .house-card.hufflepuff {
+    background:
+        linear-gradient(145deg, rgba(111, 83, 25, .75), #19150c 90%);
+    border-bottom: 3px solid #c5a64c;
+}
+
+/* Adaptación a móviles */
+
+@media (max-width: 700px) {
+    #page-equipos .house-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #page-equipos .house-card {
+        min-height: 270px;
+        padding: 25px;
+    }
+}

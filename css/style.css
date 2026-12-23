@@ -1530,3 +1530,37 @@ tr:hover td {
         ),
         url("../assets/hufflepuff-animal.png");
 }
+
+/* FONDOS DEFINITIVOS DE LAS CASAS */
+
+.house-card.gryffindor {
+    background-image:
+        linear-gradient(90deg, rgba(35,9,8,.95), rgba(35,9,8,.15)),
+        url("../assets/gryffindor-animal.png") !important;
+    background-size: cover !important;
+    background-position: center !important;
+}
+
+.house-card.slytherin {
+    background-image:
+        linear-gradient(90deg, rgba(5,25,19,.95), rgba(5,25,19,.15)),
+        url("../assets/slytherin-animal.png") !important;
+    background-size: cover !important;
+    background-position: center !important;
+}
+
+.house-card.ravenclaw {
+    background-image:
+        linear-gradient(90deg, rgba(8,20,39,.95), rgba(8,20,39,.15)),
+        url("../assets/ravenclaw-animal.png") !important;
+    background-size: cover !important;
+    background-position: center !important;
+}
+
+.house-card.hufflepuff {
+    background-image:
+        linear-gradient(90deg, rgba(48,30,5,.95), rgba(48,30,5,.15)),
+        url("../assets/hufflepuff-animal.png") !important;
+    background-size: cover !important;
+    background-position: center !important;
+}

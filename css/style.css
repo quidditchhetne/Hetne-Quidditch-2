@@ -2078,3 +2078,47 @@ tr:hover td {
     border-top: 1px solid var(--house-border);
 }
 
+
+/* GRYFFINDOR */
+.house-detail.gryffindor {
+    --house-primary: #d2a34d;
+    --house-card-bg: #55251f;
+    --house-header: #351713;
+    --house-main: #6b3027;
+    --house-photo: #47201b;
+    --house-border: #b98a46;
+    --house-footer: #351713;
+}
+
+/* SLYTHERIN */
+.house-detail.slytherin {
+    --house-primary: #b8c5bd;
+    --house-card-bg: #183c30;
+    --house-header: #10291f;
+    --house-main: #24513f;
+    --house-photo: #19382d;
+    --house-border: #91a99b;
+    --house-footer: #10291f;
+}
+
+/* RAVENCLAW */
+.house-detail.ravenclaw {
+    --house-primary: #c0c9d8;
+    --house-card-bg: #1d3554;
+    --house-header: #12243b;
+    --house-main: #29496b;
+    --house-photo: #1b304a;
+    --house-border: #9cacc1;
+    --house-footer: #12243b;
+}
+
+/* HUFFLEPUFF */
+.house-detail.hufflepuff {
+    --house-primary: #e0bd65;
+    --house-card-bg: #59451a;
+    --house-header: #33280f;
+    --house-main: #796027;
+    --house-photo: #493816;
+    --house-border: #c4a452;
+    --house-footer: #33280f;
+}

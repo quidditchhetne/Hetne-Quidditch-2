@@ -1483,53 +1483,6 @@ tr:hover td {
     }
 }
 
-/* GRYFFINDOR */
-.house-card.gryffindor {
-    background-image:
-        linear-gradient(
-            90deg,
-            rgba(35, 9, 8, 0.96) 0%,
-            rgba(35, 9, 8, 0.72) 48%,
-            rgba(35, 9, 8, 0.12) 100%
-        ),
-        url("../assets/gryffindor-animal.png");
-}
-
-/* SLYTHERIN */
-.house-card.slytherin {
-    background-image:
-        linear-gradient(
-            90deg,
-            rgba(5, 25, 19, 0.96) 0%,
-            rgba(5, 25, 19, 0.72) 48%,
-            rgba(5, 25, 19, 0.12) 100%
-        ),
-        url("../assets/slytherin-animal.png");
-}
-
-/* RAVENCLAW */
-.house-card.ravenclaw {
-    background-image:
-        linear-gradient(
-            90deg,
-            rgba(8, 20, 39, 0.96) 0%,
-            rgba(8, 20, 39, 0.72) 48%,
-            rgba(8, 20, 39, 0.12) 100%
-        ),
-        url("../assets/ravenclaw-animal.png");
-}
-
-/* HUFFLEPUFF */
-.house-card.hufflepuff {
-    background-image:
-        linear-gradient(
-            90deg,
-            rgba(48, 30, 5, 0.96) 0%,
-            rgba(48, 30, 5, 0.72) 48%,
-            rgba(48, 30, 5, 0.12) 100%
-        ),
-        url("../assets/hufflepuff-animal.png");
-}
 
 /* FONDOS DEFINITIVOS DE LAS CASAS */
 
@@ -2006,119 +1959,89 @@ tr:hover td {
 
 
 
+
 /* =====================================
-   FICHAS HETNE - COLORES DE LAS CASAS
+   FICHAS - COLOR DINÁMICO POR CASA
 ===================================== */
 
 .player-card {
-    background: var(--house-card-bg, #172b43) !important;
-    border: 1px solid var(--house-border, #9a814b);
+    background: color-mix(
+        in srgb,
+        var(--house-primary) 42%,
+        #151515
+    ) !important;
+
+    border: 1px solid var(--house-secondary);
     border-bottom: 4px solid var(--house-primary);
     color: #f3eee1;
 }
 
-/* CABECERA */
-
 .player-card-header {
-    background: var(--house-header, #101a2a);
-    border-bottom: 1px solid var(--house-border);
+    background: color-mix(
+        in srgb,
+        var(--house-primary) 22%,
+        #101010
+    );
+
+    border-bottom: 1px solid var(--house-secondary);
     color: #e8d9b6;
 }
 
-/* ZONA PRINCIPAL */
-
 .player-card-main {
-    background: var(--house-main, #203650);
+    background: color-mix(
+        in srgb,
+        var(--house-primary) 48%,
+        #171717
+    );
 }
-
-/* FOTOGRAFÍA */
 
 .player-photo {
-    background: var(--house-photo, #263b55);
-    border: 1px solid var(--house-border);
+    background: color-mix(
+        in srgb,
+        var(--house-primary) 30%,
+        #151515
+    );
+
+    border: 1px solid var(--house-secondary);
     color: #e0d9c9;
 }
-
-/* NOMBRE */
 
 .player-info h5 {
     color: #fff0d1;
 }
 
-/* DORSAL */
-
 .player-number strong {
     color: var(--house-primary);
 }
 
-/* POSICIÓN */
-
 .player-position {
-    border-color: var(--house-border);
+    border-color: var(--house-secondary);
     color: #f1dfb6;
     background: rgba(0, 0, 0, 0.15);
 }
 
-/* ESTADÍSTICAS */
-
 .player-statistics {
-    background: var(--house-header);
-    border-top: 1px solid var(--house-border);
+    background: color-mix(
+        in srgb,
+        var(--house-primary) 20%,
+        #101010
+    );
+
+    border-top: 1px solid var(--house-secondary);
 }
 
 .player-statistics strong {
     color: var(--house-primary);
 }
 
-/* PIE */
-
 .player-card-footer {
-    background: var(--house-footer, #101a2a);
+    background: color-mix(
+        in srgb,
+        var(--house-primary) 18%,
+        #101010
+    );
+
     color: #c5b995;
-    border-top: 1px solid var(--house-border);
+    border-top: 1px solid var(--house-secondary);
 }
 
-
-/* GRYFFINDOR */
-.house-detail.gryffindor {
-    --house-primary: #d2a34d;
-    --house-card-bg: #55251f;
-    --house-header: #351713;
-    --house-main: #6b3027;
-    --house-photo: #47201b;
-    --house-border: #b98a46;
-    --house-footer: #351713;
-}
-
-/* SLYTHERIN */
-.house-detail.slytherin {
-    --house-primary: #b8c5bd;
-    --house-card-bg: #183c30;
-    --house-header: #10291f;
-    --house-main: #24513f;
-    --house-photo: #19382d;
-    --house-border: #91a99b;
-    --house-footer: #10291f;
-}
-
-/* RAVENCLAW */
-.house-detail.ravenclaw {
-    --house-primary: #c0c9d8;
-    --house-card-bg: #1d3554;
-    --house-header: #12243b;
-    --house-main: #29496b;
-    --house-photo: #1b304a;
-    --house-border: #9cacc1;
-    --house-footer: #12243b;
-}
-
-/* HUFFLEPUFF */
-.house-detail.hufflepuff {
-    --house-primary: #e0bd65;
-    --house-card-bg: #59451a;
-    --house-header: #33280f;
-    --house-main: #796027;
-    --house-photo: #493816;
-    --house-border: #c4a452;
-    --house-footer: #33280f;
-}

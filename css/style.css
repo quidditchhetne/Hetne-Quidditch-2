@@ -1803,18 +1803,31 @@ tr:hover td {
 
 /* TARJETA DEL JUGADOR */
 
+
 .player-card {
     position: relative;
     overflow: hidden;
     min-width: 0;
-    background:
-        linear-gradient(135deg, #172b43 0%, #101a2a 65%, #0c111b 100%);
-    border: 1px solid #8b9caf;
-    border-bottom: 4px solid #b5a16f;
+
+    background: linear-gradient(
+        135deg,
+        var(--house-primary, #172b43),
+        var(--house-secondary, #101a2a)
+    );
+
+    border: 1px solid var(--house-secondary, #8b9caf);
+    border-bottom: 4px solid var(--house-primary, #b5a16f);
+
     color: #f3eee1;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
+
+.player-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+}
+
 
 .player-card:hover {
     transform: translateY(-5px);
@@ -1846,20 +1859,26 @@ tr:hover td {
     align-items: center;
 }
 
+
 .player-photo {
     min-height: 190px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background:
-        linear-gradient(rgba(12, 24, 42, 0.35), rgba(12, 24, 42, 0.7)),
-        #263b55;
-    border: 1px solid #9babc0;
+
+    background: linear-gradient(
+        145deg,
+        var(--house-primary, #263b55),
+        var(--house-secondary, #17263b)
+    );
+
+    border: 1px solid var(--house-secondary, #9babc0);
     color: #c4cbd5;
     font-size: 11px;
     letter-spacing: 2px;
     text-align: center;
 }
+
 
 .player-info h5 {
     font-family: Georgia, serif;

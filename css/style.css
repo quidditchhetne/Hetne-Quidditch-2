@@ -1564,3 +1564,9 @@ tr:hover td {
     background-size: cover !important;
     background-position: center !important;
 }
+
+/* ELIMINAR SIMBOLOS DE LAS TARJETAS DE CASAS */
+
+#page-equipos .house-card .house-symbol {
+    display: none !important;
+}

@@ -2005,64 +2005,44 @@ tr:hover td {
 }
 
 
+
 /* =====================================
-   FICHAS HETNE - ESTILO LUXURY
+   FICHAS HETNE - COLORES DE LAS CASAS
 ===================================== */
 
 .player-card {
-    background: linear-gradient(
-        145deg,
-        color-mix(in srgb, var(--house-primary) 16%, #17191d),
-        #101114 75%
-    ) !important;
-
-    border: 1px solid
-        color-mix(in srgb, var(--house-primary) 45%, #77736a);
-
-    border-bottom: 3px solid var(--house-primary);
-
-    color: #eee8d8;
+    background: var(--house-card-bg, #172b43) !important;
+    border: 1px solid var(--house-border, #9a814b);
+    border-bottom: 4px solid var(--house-primary);
+    color: #f3eee1;
 }
 
-/* CABECERA OSCURA */
+/* CABECERA */
 
 .player-card-header {
-    background: rgba(5, 6, 9, 0.78);
-    border-bottom: 1px solid
-        color-mix(in srgb, var(--house-primary) 35%, #292929);
-
-    color: #c9b986;
+    background: var(--house-header, #101a2a);
+    border-bottom: 1px solid var(--house-border);
+    color: #e8d9b6;
 }
 
-/* ZONA DE FOTOGRAFÍA E INFORMACIÓN */
+/* ZONA PRINCIPAL */
 
 .player-card-main {
-    background: linear-gradient(
-        120deg,
-        color-mix(in srgb, var(--house-primary) 13%, #17191d),
-        #17191d 85%
-    );
+    background: var(--house-main, #203650);
 }
 
 /* FOTOGRAFÍA */
 
 .player-photo {
-    background: linear-gradient(
-        145deg,
-        color-mix(in srgb, var(--house-primary) 20%, #202126),
-        #111216
-    );
-
-    border: 1px solid
-        color-mix(in srgb, var(--house-primary) 55%, #555);
-
-    color: #c9c4b8;
+    background: var(--house-photo, #263b55);
+    border: 1px solid var(--house-border);
+    color: #e0d9c9;
 }
 
 /* NOMBRE */
 
 .player-info h5 {
-    color: #eee3c5;
+    color: #fff0d1;
 }
 
 /* DORSAL */
@@ -2074,32 +2054,27 @@ tr:hover td {
 /* POSICIÓN */
 
 .player-position {
-    border-color: color-mix(
-        in srgb,
-        var(--house-primary) 55%,
-        #777
-    );
-
-    color: #ded1ac;
-    background: rgba(0, 0, 0, 0.18);
+    border-color: var(--house-border);
+    color: #f1dfb6;
+    background: rgba(0, 0, 0, 0.15);
 }
 
 /* ESTADÍSTICAS */
 
 .player-statistics {
-    background: rgba(5, 6, 9, 0.82);
-    border-top: 1px solid rgba(200, 190, 160, 0.15);
+    background: var(--house-header);
+    border-top: 1px solid var(--house-border);
 }
 
 .player-statistics strong {
     color: var(--house-primary);
 }
 
-/* PIE DE FICHA */
+/* PIE */
 
 .player-card-footer {
-    background: rgba(0, 0, 0, 0.35);
-    color: #8d887d;
-
-    border-top: 1px solid rgba(200, 190, 160, 0.12);
+    background: var(--house-footer, #101a2a);
+    color: #c5b995;
+    border-top: 1px solid var(--house-border);
 }
+

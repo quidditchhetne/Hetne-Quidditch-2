@@ -1482,3 +1482,51 @@ tr:hover td {
         padding: 25px;
     }
 }
+
+/* GRYFFINDOR */
+.house-card.gryffindor {
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(35, 9, 8, 0.96) 0%,
+            rgba(35, 9, 8, 0.72) 48%,
+            rgba(35, 9, 8, 0.12) 100%
+        ),
+        url("../assets/gryffindor-animal.png");
+}
+
+/* SLYTHERIN */
+.house-card.slytherin {
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(5, 25, 19, 0.96) 0%,
+            rgba(5, 25, 19, 0.72) 48%,
+            rgba(5, 25, 19, 0.12) 100%
+        ),
+        url("../assets/slytherin-animal.png");
+}
+
+/* RAVENCLAW */
+.house-card.ravenclaw {
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(8, 20, 39, 0.96) 0%,
+            rgba(8, 20, 39, 0.72) 48%,
+            rgba(8, 20, 39, 0.12) 100%
+        ),
+        url("../assets/ravenclaw-animal.png");
+}
+
+/* HUFFLEPUFF */
+.house-card.hufflepuff {
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(48, 30, 5, 0.96) 0%,
+            rgba(48, 30, 5, 0.72) 48%,
+            rgba(48, 30, 5, 0.12) 100%
+        ),
+        url("../assets/hufflepuff-animal.png");
+}

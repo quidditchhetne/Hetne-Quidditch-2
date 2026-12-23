@@ -2003,3 +2003,103 @@ tr:hover td {
         min-height: 220px;
     }
 }
+
+
+/* =====================================
+   FICHAS HETNE - ESTILO LUXURY
+===================================== */
+
+.player-card {
+    background: linear-gradient(
+        145deg,
+        color-mix(in srgb, var(--house-primary) 16%, #17191d),
+        #101114 75%
+    ) !important;
+
+    border: 1px solid
+        color-mix(in srgb, var(--house-primary) 45%, #77736a);
+
+    border-bottom: 3px solid var(--house-primary);
+
+    color: #eee8d8;
+}
+
+/* CABECERA OSCURA */
+
+.player-card-header {
+    background: rgba(5, 6, 9, 0.78);
+    border-bottom: 1px solid
+        color-mix(in srgb, var(--house-primary) 35%, #292929);
+
+    color: #c9b986;
+}
+
+/* ZONA DE FOTOGRAFÍA E INFORMACIÓN */
+
+.player-card-main {
+    background: linear-gradient(
+        120deg,
+        color-mix(in srgb, var(--house-primary) 13%, #17191d),
+        #17191d 85%
+    );
+}
+
+/* FOTOGRAFÍA */
+
+.player-photo {
+    background: linear-gradient(
+        145deg,
+        color-mix(in srgb, var(--house-primary) 20%, #202126),
+        #111216
+    );
+
+    border: 1px solid
+        color-mix(in srgb, var(--house-primary) 55%, #555);
+
+    color: #c9c4b8;
+}
+
+/* NOMBRE */
+
+.player-info h5 {
+    color: #eee3c5;
+}
+
+/* DORSAL */
+
+.player-number strong {
+    color: var(--house-primary);
+}
+
+/* POSICIÓN */
+
+.player-position {
+    border-color: color-mix(
+        in srgb,
+        var(--house-primary) 55%,
+        #777
+    );
+
+    color: #ded1ac;
+    background: rgba(0, 0, 0, 0.18);
+}
+
+/* ESTADÍSTICAS */
+
+.player-statistics {
+    background: rgba(5, 6, 9, 0.82);
+    border-top: 1px solid rgba(200, 190, 160, 0.15);
+}
+
+.player-statistics strong {
+    color: var(--house-primary);
+}
+
+/* PIE DE FICHA */
+
+.player-card-footer {
+    background: rgba(0, 0, 0, 0.35);
+    color: #8d887d;
+
+    border-top: 1px solid rgba(200, 190, 160, 0.12);
+}

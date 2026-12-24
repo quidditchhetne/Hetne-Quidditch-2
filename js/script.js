@@ -128,6 +128,7 @@ document.querySelectorAll("[data-house]").forEach(button => {
   button.addEventListener("click", () => {
 
     const house = houseData[button.dataset.house];
+     const houseKey = button.dataset.house;
 
     if (!house) return;
 
@@ -139,6 +140,39 @@ document.querySelectorAll("[data-house]").forEach(button => {
      
 document.getElementById("houseImage").src = house[2];
 document.getElementById("houseMotto").textContent = house[5];
+     // Actualizar las fichas de jugadores según la casa
+document.querySelectorAll(".player-card").forEach(card => {
+
+    card.classList.remove(
+        "gryffindor-player",
+        "slytherin-player",
+        "ravenclaw-player",
+        "hufflepuff-player"
+    );
+
+    card.classList.add(`${houseKey}-player`);
+
+    const houseLabel = card.querySelector(
+        ".player-card-header span:last-child"
+    );
+
+    if (houseLabel) {
+        houseLabel.textContent = house[0].toUpperCase();
+    }
+
+    const footer = card.querySelector(".player-card-footer");
+
+    if (footer) {
+        const mottos = {
+            gryffindor: "VALOR · DETERMINACIÓN",
+            slytherin: "AMBICIÓN · ASTUCIA",
+            ravenclaw: "WIT · LEARNING · WISDOM",
+            hufflepuff: "LEALTAD · CONSTANCIA"
+        };
+
+        footer.textContent = mottos[houseKey];
+    }
+});
 
 document.getElementById("houseDetail").style.setProperty(
     "--house-primary",

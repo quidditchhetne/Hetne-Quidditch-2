@@ -121,7 +121,148 @@ const houseData = {
         "LEALTAD · CONSTANCIA · JUSTICIA"
     ]
 };
+/* =====================================
+   JUGADORES DE LOS EQUIPOS
+===================================== */
 
+const playersData = {
+
+    gryffindor: [],
+    slytherin: [],
+    ravenclaw: [],
+    hufflepuff: []
+
+};
+
+
+/*
+Para añadir jugadores, copia este formato:
+
+{
+    name: "Nombre Apellido",
+    number: "09",
+    position: "Cazador",
+    photo: "assets/foto-jugador.jpg",
+    matches: 0,
+    goals: 0,
+    assists: 0,
+    interceptions: 0,
+    sanctions: 0
+}
+
+*/
+
+
+const houseMottos = {
+    gryffindor: "VALOR · DETERMINACIÓN",
+    slytherin: "AMBICIÓN · ASTUCIA",
+    ravenclaw: "WIT · LEARNING · WISDOM",
+    hufflepuff: "LEALTAD · CONSTANCIA"
+};
+
+
+function renderPlayers(houseKey) {
+
+    const roster = document.getElementById("playersRoster");
+
+    roster.innerHTML = "";
+
+    const players = playersData[houseKey] || {};
+
+    const positions = [
+        { name: "Cazadores", key: "Cazador", total: 6 },
+        { name: "Golpeadores", key: "Golpeador", total: 4 },
+        { name: "Guardianes", key: "Guardián", total: 2 },
+        { name: "Buscadores", key: "Buscador", total: 2 }
+    ];
+
+    positions.forEach(position => {
+
+        const group = document.createElement("div");
+        group.className = "roster-group";
+
+        const heading = document.createElement("h4");
+        heading.innerHTML = `${position.name} <span>${position.total} PLAZAS</span>`;
+
+        const grid = document.createElement("div");
+        grid.className = "players-grid";
+
+        const filteredPlayers = players.filter(player =>
+            player.position.toLowerCase() === position.key.toLowerCase()
+        );
+
+        filteredPlayers.forEach(player => {
+
+            const card = document.createElement("article");
+            card.className = `player-card ${houseKey}-player`;
+
+            card.innerHTML = `
+                <div class="player-card-header">
+                    <span>HETNE QUIDDITCH</span>
+                    <span>${houseData[houseKey][0].toUpperCase()}</span>
+                </div>
+
+                <div class="player-card-main">
+
+                    <div class="player-photo">
+                        ${
+                            player.photo
+                            ? `<img src="${player.photo}" alt="${player.name}">`
+                            : "FOTOGRAFÍA"
+                        }
+                    </div>
+
+                    <div class="player-info">
+
+                        <h5>${player.name}</h5>
+
+                        <div class="player-number">
+                            <small>DORSAL</small>
+                            <strong>${player.number}</strong>
+                        </div>
+
+                        <p class="player-position">
+                            ${player.position.toUpperCase()}
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="player-statistics">
+                    <div><strong>${player.matches ?? 0}</strong><span>Partidos</span></div>
+                    <div><strong>${player.goals ?? 0}</strong><span>Goles</span></div>
+                    <div><strong>${player.assists ?? 0}</strong><span>Asistencias</span></div>
+                    <div><strong>${player.interceptions ?? 0}</strong><span>Intercepciones</span></div>
+                    <div><strong>${player.sanctions ?? 0}</strong><span>Sanciones</span></div>
+                </div>
+
+                <div class="player-card-footer">
+                    ${houseMottos[houseKey]}
+                </div>
+            `;
+
+            grid.appendChild(card);
+
+        });
+
+        if (filteredPlayers.length === 0) {
+
+            const empty = document.createElement("p");
+            empty.className = "empty-roster";
+            empty.textContent = "Todavía no hay jugadores registrados en esta posición.";
+
+            grid.appendChild(empty);
+
+        }
+
+        group.appendChild(heading);
+        group.appendChild(grid);
+        roster.appendChild(group);
+
+    });
+
+}
 
 document.querySelectorAll("[data-house]").forEach(button => {
 
@@ -140,39 +281,8 @@ document.querySelectorAll("[data-house]").forEach(button => {
      
 document.getElementById("houseImage").src = house[2];
 document.getElementById("houseMotto").textContent = house[5];
-     // Actualizar las fichas de jugadores según la casa
-document.querySelectorAll(".player-card").forEach(card => {
-
-    card.classList.remove(
-        "gryffindor-player",
-        "slytherin-player",
-        "ravenclaw-player",
-        "hufflepuff-player"
-    );
-
-    card.classList.add(`${houseKey}-player`);
-
-    const houseLabel = card.querySelector(
-        ".player-card-header span:last-child"
-    );
-
-    if (houseLabel) {
-        houseLabel.textContent = house[0].toUpperCase();
-    }
-
-    const footer = card.querySelector(".player-card-footer");
-
-    if (footer) {
-        const mottos = {
-            gryffindor: "VALOR · DETERMINACIÓN",
-            slytherin: "AMBICIÓN · ASTUCIA",
-            ravenclaw: "WIT · LEARNING · WISDOM",
-            hufflepuff: "LEALTAD · CONSTANCIA"
-        };
-
-        footer.textContent = mottos[houseKey];
-    }
-});
+     renderPlayers(houseKey);
+ 
 
 document.getElementById("houseDetail").style.setProperty(
     "--house-primary",

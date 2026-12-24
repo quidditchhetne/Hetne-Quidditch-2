@@ -2263,3 +2263,60 @@ tr:hover td {
 }
 
 }
+
+/* =====================================
+   TIPOGRAFÍA UNIFICADA HETNE QUIDDITCH
+===================================== */
+
+/* TÍTULOS PRINCIPALES DE CADA PÁGINA */
+.page-intro h1 {
+    font-family: Georgia, serif !important;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.5px;
+    color: #e5d2a3;
+}
+
+/* TÍTULOS DE SECCIONES */
+.page h2 {
+    font-family: Georgia, serif !important;
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.3px;
+    color: #e5d2a3;
+}
+
+/* TÍTULOS DE PANELES Y TARJETAS */
+.page h3 {
+    font-family: Georgia, serif !important;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #e5d2a3;
+}
+
+/* TEXTOS PEQUEÑOS SOBRE LOS TÍTULOS */
+.page .eyebrow {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+/* ADAPTACIÓN A MÓVILES */
+@media (max-width: 700px) {
+    .page-intro h1 {
+        font-size: 32px;
+    }
+
+    .page h2 {
+        font-size: 23px;
+    }
+
+    .page h3 {
+        font-size: 19px;
+    }
+}

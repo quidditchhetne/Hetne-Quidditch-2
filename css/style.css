@@ -2265,48 +2265,53 @@ tr:hover td {
 }
 
 /* =====================================
-   TIPOGRAFÍA UNIFICADA HETNE QUIDDITCH
+   TIPOGRAFÍA OFICIAL HETNE
 ===================================== */
 
-/* TÍTULOS PRINCIPALES DE CADA PÁGINA */
+/* TÍTULOS PRINCIPALES */
 .page-intro h1 {
-    font-family: Georgia, serif !important;
-    font-size: 42px;
+    font-family: var(--font-title) !important;
+    font-size: clamp(38px, 6vw, 48px);
     font-weight: 700;
     line-height: 1.2;
-    letter-spacing: 0.5px;
-    color: #e5d2a3;
+    letter-spacing: 1px;
+    color: var(--gold-light);
 }
 
 /* TÍTULOS DE SECCIONES */
 .page h2 {
-    font-family: Georgia, serif !important;
+    font-family: var(--font-title) !important;
     font-size: 27px;
     font-weight: 700;
     line-height: 1.3;
-    letter-spacing: 0.3px;
-    color: #e5d2a3;
+    color: var(--gold-light);
 }
 
-/* TÍTULOS DE PANELES Y TARJETAS */
+/* TÍTULOS DE PANELES */
 .page h3 {
-    font-family: Georgia, serif !important;
+    font-family: var(--font-title) !important;
     font-size: 21px;
     font-weight: 700;
     line-height: 1.3;
-    color: #e5d2a3;
+    color: var(--gold-light);
 }
 
-/* TEXTOS PEQUEÑOS SOBRE LOS TÍTULOS */
+/* TEXTOS GENERALES */
+.page,
+.page p,
+.page span {
+    font-family: var(--font-body);
+}
+
+/* ETIQUETAS */
 .page .eyebrow {
-    font-family: Arial, sans-serif;
+    font-family: var(--font-body);
     font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 2.5px;
+    font-weight: 700;
+    letter-spacing: 2px;
     text-transform: uppercase;
 }
 
-/* ADAPTACIÓN A MÓVILES */
 @media (max-width: 700px) {
     .page-intro h1 {
         font-size: 32px;
@@ -2315,6 +2320,11 @@ tr:hover td {
     .page h2 {
         font-size: 23px;
     }
+
+    .page h3 {
+        font-size: 19px;
+    }
+}
 
     .page h3 {
         font-size: 19px;

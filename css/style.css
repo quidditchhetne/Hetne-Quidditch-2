@@ -2330,3 +2330,20 @@ tr:hover td {
         font-size: 19px;
     }
 }
+
+/* TIPOGRAFÍA DEL ENCABEZADO DE TEMPORADA */
+
+#page-temporada .page-intro h1 {
+    font-family: "Cinzel", serif !important;
+    font-size: 42px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1px !important;
+    line-height: 1.3 !important;
+    color: #c5aa70 !important;
+}
+
+#page-temporada .page-intro p:not(.eyebrow) {
+    font-family: "Montserrat", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+}

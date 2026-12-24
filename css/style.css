@@ -2045,3 +2045,18 @@ tr:hover td {
     border-top: 1px solid var(--house-secondary);
 }
 
+.player-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.empty-roster {
+    color: #c9c1ae;
+    font-size: 13px;
+    padding: 20px;
+    text-align: center;
+    border: 1px dashed rgba(201, 163, 78, 0.35);
+    width: 100%;
+}

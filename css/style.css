@@ -2377,3 +2377,8 @@ tr:hover td {
         min-height: 130px;
     }
 }
+
+/* ELIMINAR NOMBRES BLANCOS SUPERPUESTOS */
+.match-team span {
+    display: none !important;
+}

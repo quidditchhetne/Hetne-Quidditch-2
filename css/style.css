@@ -2906,3 +2906,18 @@ tr:hover td {
     color: #c4bfb5;
     font-size: 13px;
 }
+
+/* ALINEAR LOS DISTINTIVOS Y BOTONES */
+.roulette-guide .guide-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.roulette-guide .roulette-mode-detail {
+    margin-bottom: 18px;
+}
+
+.roulette-guide .guide-enter {
+    margin-top: 0;
+}

@@ -2382,3 +2382,28 @@ tr:hover td {
 .match-team span {
     display: none !important;
 }
+
+/* COPA DE QUIDDITCH - FORMATO VERTICAL */
+
+.quidditch-cup-banner {
+    width: 100%;
+    max-width: 850px;
+    margin: 30px auto;
+    overflow: hidden;
+    border: 1px solid var(--gold-dark);
+    background: #101010;
+}
+
+.quidditch-cup-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 850px;
+    object-fit: contain;
+}
+
+@media (max-width: 700px) {
+    .quidditch-cup-banner {
+        max-width: 100%;
+    }
+}

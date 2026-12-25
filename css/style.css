@@ -3056,3 +3056,47 @@ tr:hover td {
         gap: 35px;
     }
 }
+
+
+/* =====================================
+   RULETA DE PARTIDOS - AZUL Y ORO
+===================================== */
+
+.match-machine .roulette-number-wheel {
+    background:
+        repeating-conic-gradient(
+            from -9deg,
+            #31577e 0deg 18deg,
+            #142b46 18deg 36deg
+        );
+
+    border-color: #bd984e;
+
+    box-shadow:
+        0 0 0 9px #172437,
+        0 12px 35px rgba(0,0,0,.65),
+        inset 0 0 20px rgba(0,0,0,.5);
+}
+
+.match-machine .roulette-number-wheel::before {
+    border-color: rgba(190,211,235,.6);
+}
+
+.match-machine .roulette-number {
+    color: #e8d8ae;
+}
+
+.match-machine .roulette-wheel-center {
+    background: radial-gradient(circle, #294969, #101c2c);
+    border-color: #e4c477;
+    color: #f0d58f;
+}
+
+.match-machine .roulette-pointer {
+    color: #f1d28b;
+}
+
+/* Marco azul de la ruleta */
+.match-frame {
+    background: linear-gradient(120deg, #14283e, #0b1727) !important;
+}

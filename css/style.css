@@ -2407,3 +2407,64 @@ tr:hover td {
         max-width: 100%;
     }
 }
+
+
+/* =====================================
+   APARTADO ESPECIAL - COPA QUIDDITCH
+===================================== */
+
+.cup-section {
+    margin-top: 75px;
+    padding-top: 35px;
+    border-top: 1px solid rgba(201,170,100,.35);
+}
+
+.cup-description {
+    text-align: center;
+    color: #c5bda9;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 25px auto 30px;
+    max-width: 650px;
+}
+
+.cup-section .quidditch-cup-banner {
+    width: 100%;
+    max-width: 850px;
+    margin: 30px auto;
+    border: 1px solid #a88a4e;
+    background: #101010;
+    overflow: hidden;
+}
+
+.cup-section .quidditch-cup-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+}
+
+.cup-footer {
+    text-align: center;
+    color: #b9a36d;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-top: 25px;
+}
+
+@media (max-width: 700px) {
+    .cup-section {
+        margin-top: 45px;
+    }
+
+    .cup-description {
+        font-size: 13px;
+    }
+
+    .cup-footer {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+}

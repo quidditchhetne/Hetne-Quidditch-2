@@ -2699,3 +2699,120 @@ tr:hover td {
         gap: 30px;
     }
 }
+
+
+/* =====================================
+   DETALLES ORNAMENTALES - RULETAS HETNE
+===================================== */
+
+/* Textura y profundidad de los paneles */
+.roulette-guide {
+    isolation: isolate;
+    background-blend-mode: normal;
+}
+
+.training-guide {
+    background:
+        radial-gradient(ellipse at 85% 50%, rgba(181, 111, 76, .13), transparent 45%),
+        repeating-linear-gradient(
+            135deg,
+            rgba(255,255,255,.012) 0px,
+            rgba(255,255,255,.012) 1px,
+            transparent 1px,
+            transparent 5px
+        ),
+        linear-gradient(110deg, #35131b, #210d12) !important;
+}
+
+.match-guide {
+    background:
+        radial-gradient(ellipse at 85% 50%, rgba(92, 133, 177, .15), transparent 45%),
+        repeating-linear-gradient(
+            135deg,
+            rgba(255,255,255,.012) 0px,
+            rgba(255,255,255,.012) 1px,
+            transparent 1px,
+            transparent 5px
+        ),
+        linear-gradient(110deg, #142a43, #0c192b) !important;
+}
+
+/* Esquinas decorativas */
+.roulette-guide::before,
+.roulette-guide::after {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    width: 35px;
+    height: 35px;
+    border-color: #d7b66e;
+    border-style: solid;
+    pointer-events: none;
+}
+
+.roulette-guide::before {
+    top: 10px;
+    left: 10px;
+    border-width: 1px 0 0 1px;
+}
+
+.roulette-guide::after {
+    right: 10px;
+    bottom: 10px;
+    border-width: 0 1px 1px 0;
+}
+
+/* Decoración circular de las ruedas */
+.guide-wheel-preview {
+    outline: 1px solid rgba(231, 199, 125, .55);
+    outline-offset: 7px;
+}
+
+.guide-wheel-preview::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid rgba(235, 204, 139, .5);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.guide-wheel-preview::after {
+    content: "✦";
+    position: absolute;
+    top: -19px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #e5c477;
+    font-size: 19px;
+    text-shadow: 0 0 10px rgba(229,196,119,.5);
+}
+
+/* Más profundidad al pasar el ratón */
+.roulette-guide:hover .guide-wheel-preview {
+    box-shadow:
+        0 0 0 5px #3a2914,
+        0 0 28px rgba(218, 183, 105, .25),
+        0 0 45px rgba(0,0,0,.7);
+}
+
+/* Mejorar el acabado de los títulos */
+.guide-content h2 {
+    text-shadow: 0 2px 8px rgba(0,0,0,.45);
+}
+
+.guide-enter {
+    transition: all .3s ease;
+}
+
+.roulette-guide:hover .guide-enter {
+    background: rgba(213,173,93,.12);
+    border-color: #f0d28b;
+    color: #f0d28b;
+}
+
+/* Accesibilidad con teclado */
+.roulette-guide:focus-visible {
+    outline: 2px solid #e5c477;
+    outline-offset: 5px;
+}

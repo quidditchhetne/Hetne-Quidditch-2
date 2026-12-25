@@ -2876,3 +2876,33 @@ tr:hover td {
         width: 35px;
     }
 }
+
+/* AJUSTE FINAL DEL ENCABEZADO DE RULETAS */
+#page-ruletas .page-intro {
+    padding: 45px 0 0;
+    margin-bottom: 0;
+}
+
+#page-ruletas .page-intro .eyebrow {
+    display: block;
+    color: #c5aa70;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+#page-ruletas .page-intro h1 {
+    font-family: 'Cinzel', serif !important;
+    font-size: clamp(32px, 4vw, 43px) !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 1px !important;
+    color: #c5aa70 !important;
+    margin: 0 0 8px;
+}
+
+#page-ruletas .page-intro > p:last-child {
+    color: #c4bfb5;
+    font-size: 13px;
+}

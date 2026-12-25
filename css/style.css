@@ -3100,3 +3100,48 @@ tr:hover td {
 .match-frame {
     background: linear-gradient(120deg, #14283e, #0b1727) !important;
 }
+
+
+/* =====================================
+   BOTONES DE GIRO DE LAS RULETAS
+===================================== */
+
+.roulette-spin-btn {
+    display: block;
+    width: 220px;
+    margin: 35px auto 0;
+    padding: 15px 20px;
+    background: linear-gradient(135deg, #a9823e, #e5ca83, #a9823e);
+    border: 2px solid #e8ce8e;
+    color: #21180d;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,.4);
+    transition: all .3s ease;
+}
+
+.roulette-spin-btn:hover {
+    background: linear-gradient(135deg, #e5ca83, #f7e5b3, #e5ca83);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(218,183,105,.25);
+}
+
+.roulette-spin-btn:active {
+    transform: translateY(1px);
+}
+
+/* COLOR DEL BOTÓN EN PARTIDOS */
+.match-machine .roulette-spin-btn {
+    border-color: #e4c477;
+}
+
+/* AJUSTE PARA MÓVILES */
+@media (max-width: 600px) {
+    .roulette-spin-btn {
+        width: 200px;
+        margin-top: 25px;
+    }
+}

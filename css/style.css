@@ -3145,3 +3145,27 @@ tr:hover td {
         margin-top: 25px;
     }
 }
+
+
+/* CORREGIR POSICIÓN DEL BOTÓN DE GIRO */
+.roulette-machine {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 390px;
+    max-width: 100%;
+}
+
+.roulette-machine .roulette-spin-btn {
+    position: relative;
+    margin: 30px auto 0;
+    width: 220px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 800px) {
+    .roulette-machine {
+        width: 330px;
+    }
+}

@@ -3169,3 +3169,52 @@ tr:hover td {
         width: 330px;
     }
 }
+
+
+/* =====================================
+   PANELES DE RESULTADOS DE LAS RULETAS
+===================================== */
+
+.roulette-result {
+    width: 250px;
+    max-width: 100%;
+    margin: 25px auto 0;
+    padding: 18px 15px;
+    text-align: center;
+    background: rgba(8, 8, 8, .55);
+    border: 1px solid rgba(201, 170, 100, .55);
+    box-shadow: inset 0 0 18px rgba(0,0,0,.25);
+}
+
+.result-label {
+    display: block;
+    color: #c5aa70;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.result-number {
+    display: block;
+    color: #e8ce8e;
+    font-family: 'Cinzel', serif;
+    font-size: 42px;
+    line-height: 1.3;
+}
+
+.result-message {
+    color: #d0c6b3;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+/* RESULTADO AZUL PARA PARTIDOS */
+.match-machine .roulette-result {
+    border-color: rgba(145, 174, 207, .55);
+}
+
+.match-machine .result-label,
+.match-machine .result-number {
+    color: #d5bd80;
+}

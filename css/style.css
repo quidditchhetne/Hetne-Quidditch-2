@@ -3218,3 +3218,97 @@ tr:hover td {
 .match-machine .result-number {
     color: #d5bd80;
 }
+
+
+/* =====================================
+   PANELES OSCUROS DE INFORMACIÓN
+===================================== */
+
+.dark-info-panel {
+    position: relative;
+    flex: 0 1 400px;
+    padding: 38px 28px;
+    background:
+        radial-gradient(ellipse at center, rgba(174,132,62,.09), transparent 75%),
+        linear-gradient(145deg, #1d1b18, #0d0d0d);
+    color: #e5d5b5;
+    border: 1px solid #a98749;
+    outline: 1px solid rgba(201,170,100,.35);
+    outline-offset: 5px;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(0,0,0,.4);
+}
+
+.dark-info-panel h2 {
+    margin: 20px 0 15px;
+    color: #e4c477;
+    font-family: 'Cinzel', serif;
+    font-size: 23px;
+    line-height: 1.5;
+}
+
+.info-panel-kicker {
+    display: block;
+    color: #c5aa70;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.dark-info-panel p {
+    color: #c5bda9;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.info-panel-divider {
+    width: 75%;
+    height: 1px;
+    margin: 25px auto;
+    background: linear-gradient(90deg, transparent, #b9954f, transparent);
+}
+
+.info-panel-rule {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #e4c477;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.info-panel-rule span {
+    font-size: 13px;
+}
+
+.info-panel-footer {
+    display: block;
+    margin-top: 25px;
+    color: #81765f;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* DETALLES AZULES EN PARTIDOS */
+.match-info-panel {
+    background:
+        radial-gradient(ellipse at center, rgba(71,112,157,.12), transparent 75%),
+        linear-gradient(145deg, #172638, #0b111a);
+    border-color: #b9954f;
+}
+
+/* ADAPTACIÓN MÓVIL */
+@media (max-width: 800px) {
+    .dark-info-panel {
+        width: 100%;
+        flex-basis: auto;
+        padding: 30px 20px;
+    }
+
+    .dark-info-panel h2 {
+        font-size: 20px;
+    }
+}

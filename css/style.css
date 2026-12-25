@@ -2468,3 +2468,234 @@ tr:hover td {
         letter-spacing: 2px;
     }
 }
+
+
+/* =====================================
+   GUÍA DE RULETAS HETNE
+===================================== */
+
+.roulette-guide-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.roulette-guide {
+    min-height: 340px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    padding: 35px;
+    border: 3px double #b9954f;
+    outline: 1px solid rgba(201,170,100,.3);
+    outline-offset: -10px;
+    display: flex;
+    align-items: center;
+    transition: .3s ease;
+}
+
+.training-guide {
+    background:
+        linear-gradient(90deg, rgba(38,12,17,.96), rgba(38,12,17,.65)),
+        #38171d;
+}
+
+.match-guide {
+    background:
+        linear-gradient(90deg, rgba(12,25,42,.96), rgba(12,25,42,.65)),
+        #14283e;
+}
+
+.roulette-guide:hover {
+    transform: translateY(-5px);
+    border-color: #e4c477;
+    box-shadow: 0 12px 35px rgba(0,0,0,.4);
+}
+
+.guide-ribbon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 12px 22px;
+    background: linear-gradient(135deg,#a77b38,#e4c477);
+    color: #17120a;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.guide-content {
+    width: 58%;
+    position: relative;
+    z-index: 2;
+}
+
+.guide-content h2 {
+    font-family: 'Cinzel',serif;
+    color: #e5c477;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.guide-content p {
+    color: #ded5c5;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.guide-enter {
+    display: inline-block;
+    padding: 12px 17px;
+    border: 1px solid #d5ad5d;
+    color: #e8c879;
+    font-family: 'Cinzel',serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.guide-wheel-preview {
+    position: absolute;
+    right: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    border: 6px solid #c29a4e;
+    box-shadow: 0 0 0 5px #3a2914, 0 0 25px #000;
+    background: repeating-conic-gradient(
+        from 0deg,
+        #722c36 0deg 18deg,
+        #32171d 18deg 36deg
+    );
+}
+
+.match-guide .guide-wheel-preview {
+    background: repeating-conic-gradient(
+        from 0deg,
+        #294b70 0deg 18deg,
+        #14283e 18deg 36deg
+    );
+}
+
+.guide-wheel-center {
+    position: absolute;
+    width: 55px;
+    height: 55px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 3px solid #e5c477;
+    background: #392812;
+    color: #e5c477;
+    font-family: 'Cinzel',serif;
+    font-size: 27px;
+}
+
+.roulette-detail-page {
+    padding-top: 30px;
+}
+
+.roulette-back {
+    background: transparent;
+    border: 1px solid #b9954f;
+    padding: 12px 18px;
+    color: #d7bd80;
+    cursor: pointer;
+    font-family: 'Cinzel',serif;
+    font-size: 11px;
+    margin-bottom: 35px;
+}
+
+.roulette-detail-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.roulette-detail-heading h1 {
+    font-family: 'Cinzel',serif;
+    color: #d7bd80;
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+.roulette-detail-heading p:last-child {
+    color: #b9b2a5;
+}
+
+.roulette-detail-frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 55px;
+    padding: 55px 35px;
+    border: 4px double #b9954f;
+    outline: 1px solid rgba(201,170,100,.3);
+    outline-offset: -12px;
+}
+
+.training-frame {
+    background: linear-gradient(120deg,#301319,#17100f);
+}
+
+.match-frame {
+    background: linear-gradient(120deg,#14283e,#10151e);
+}
+
+.roulette-detail-info {
+    max-width: 400px;
+    padding: 35px;
+    background: #d7c49b;
+    color: #241a0d;
+    border: 5px double #99733b;
+    text-align: center;
+}
+
+.roulette-detail-info h2 {
+    font-family: 'Cinzel',serif;
+    color: #382817;
+    margin-bottom: 15px;
+}
+
+.roulette-detail-info p {
+    color: #493a29;
+    line-height: 1.8;
+}
+
+.roulette-detail-info span {
+    display: block;
+    margin-top: 25px;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 800px) {
+    .roulette-guide-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .roulette-guide {
+        min-height: 300px;
+        padding: 25px;
+    }
+
+    .guide-wheel-preview {
+        width: 135px;
+        height: 135px;
+        right: 15px;
+    }
+
+    .guide-content {
+        width: 60%;
+    }
+
+    .roulette-detail-frame {
+        flex-direction: column;
+        gap: 30px;
+    }
+}

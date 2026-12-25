@@ -2816,3 +2816,15 @@ tr:hover td {
     outline: 2px solid #e5c477;
     outline-offset: 5px;
 }
+
+
+/* CORRECCIÓN DEL TÍTULO DE RULETAS */
+#page-ruletas .page-intro h1 {
+    font-family: 'Cinzel', serif !important;
+    font-size: clamp(32px, 4vw, 48px) !important;
+    font-weight: 600 !important;
+    line-height: 1.25 !important;
+    letter-spacing: 1px !important;
+    color: #c5aa70 !important;
+    text-transform: none !important;
+}

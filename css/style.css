@@ -3312,3 +3312,104 @@ tr:hover td {
         font-size: 20px;
     }
 }
+
+
+/* =====================================
+   EL ARTE DE LA TIRADA
+===================================== */
+
+.roulette-guide-footer {
+    margin-top: 65px;
+    padding: 45px 30px;
+    border-top: 1px solid rgba(185,149,79,.45);
+    background:
+        radial-gradient(ellipse at center, rgba(185,149,79,.07), transparent 70%);
+}
+
+.footer-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.footer-heading span {
+    color: #c5aa70;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.footer-heading h2 {
+    color: #d7bd80;
+    font-family: 'Cinzel', serif;
+    font-size: 27px;
+    margin: 12px 0;
+}
+
+.footer-heading p {
+    color: #aaa39a;
+    font-size: 13px;
+}
+
+.roulette-keys {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.roulette-key {
+    padding: 28px 20px;
+    text-align: center;
+    background: linear-gradient(145deg, #171613, #0d0d0d);
+    border: 1px solid rgba(185,149,79,.4);
+    transition: .3s ease;
+}
+
+.roulette-key:hover {
+    border-color: #d7bd80;
+    transform: translateY(-4px);
+}
+
+.key-icon {
+    color: #d7bd80;
+    font-family: 'Cinzel', serif;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.roulette-key h3 {
+    color: #dfc786;
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.roulette-key p {
+    color: #aaa39a;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.roulette-seeker-note {
+    margin: 35px auto 0;
+    text-align: center;
+    color: #c5aa70;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.roulette-seeker-note span {
+    margin: 0 10px;
+}
+
+@media (max-width: 700px) {
+    .roulette-keys {
+        grid-template-columns: 1fr;
+    }
+
+    .roulette-guide-footer {
+        padding: 35px 15px;
+    }
+}

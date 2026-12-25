@@ -2921,3 +2921,138 @@ tr:hover td {
 .roulette-guide .guide-enter {
     margin-top: 0;
 }
+
+
+/* =====================================
+   RULETA CIRCULAR DE ENTRENAMIENTO
+===================================== */
+
+.training-machine {
+    position: relative;
+    width: 390px;
+    max-width: 100%;
+    padding-top: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.roulette-number-wheel {
+    position: relative;
+    width: 350px;
+    max-width: 100%;
+    aspect-ratio: 1;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 9px solid #bd984e;
+    outline: 3px double #e3c77f;
+    outline-offset: 5px;
+    background:
+        repeating-conic-gradient(
+            from -9deg,
+            #873b4b 0deg 18deg,
+            #421923 18deg 36deg
+        );
+    box-shadow:
+        0 0 0 9px #302013,
+        0 12px 35px rgba(0,0,0,.65),
+        inset 0 0 20px rgba(0,0,0,.5);
+}
+
+/* Círculo interior */
+.roulette-number-wheel::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(238,207,139,.65);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* NÚMEROS */
+.roulette-number {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 30px;
+    height: 25px;
+    margin-left: -15px;
+    margin-top: -12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #f5dfac;
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-shadow: 0 2px 4px #160b0d;
+    transform:
+        rotate(var(--angle))
+        translateY(-140px)
+        rotate(calc(var(--angle) * -1));
+    z-index: 2;
+}
+
+/* CENTRO DE LA RULETA */
+.roulette-wheel-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 75px;
+    height: 75px;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 4px double #e4c477;
+    background: radial-gradient(circle, #59421f, #24170d);
+    color: #f0d58f;
+    font-family: 'Cinzel', serif;
+    font-size: 35px;
+    box-shadow: 0 0 20px rgba(0,0,0,.6);
+    z-index: 4;
+}
+
+/* FLECHA INDICADORA */
+.roulette-pointer {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    color: #f1d28b;
+    font-size: 32px;
+    line-height: 1;
+    text-shadow: 0 3px 8px #000;
+}
+
+/* AJUSTES DE DISTRIBUCIÓN */
+.training-frame {
+    gap: 65px;
+}
+
+.training-frame .roulette-detail-info {
+    flex: 0 1 400px;
+}
+
+@media (max-width: 800px) {
+    .training-machine {
+        width: 330px;
+    }
+
+    .roulette-number-wheel {
+        width: 290px;
+    }
+
+    .roulette-number {
+        transform:
+            rotate(var(--angle))
+            translateY(-115px)
+            rotate(calc(var(--angle) * -1));
+        font-size: 11px;
+    }
+
+    .training-frame {
+        gap: 35px;
+    }
+}

@@ -920,11 +920,15 @@
 
     <div class="admin-player-actions">
 
-        <button type="button" class="admin-action-card">
-            <span>✦</span>
-            <strong>Registrar jugador</strong>
-            <small>Añadir un nuevo integrante</small>
-        </button>
+        <button
+    type="button"
+    class="admin-action-card"
+    onclick="showPage('admin-registrar')"
+>
+    <span>✦</span>
+    <strong>Registrar jugador</strong>
+    <small>Añadir un nuevo integrante</small>
+</button>
 
         <button type="button" class="admin-action-card">
             <span>♜</span>
@@ -1007,7 +1011,50 @@
 </p>
 
     </section>
+<!-- REGISTRO DE JUGADORES -->
 
+<section class="page admin-detail-page" id="page-admin-registrar">
+
+    <button class="roulette-back" onclick="showPage('administracion')">
+        ← VOLVER A ADMINISTRACIÓN
+    </button>
+
+    <div class="page-intro admin-page-intro">
+
+        <p class="eyebrow">CENTRO DE GESTIÓN · HETNE</p>
+
+        <h1>Registrar jugador</h1>
+
+        <p>
+            Incorporación de nuevos jugadores a las plantillas de Hogwarts Eternal.
+        </p>
+
+        <div class="roulette-ornament admin-ornament">
+            <span></span>
+            <div>✦ NUEVA INCORPORACIÓN ✦</div>
+            <span></span>
+        </div>
+
+    </div>
+
+    <div class="admin-registration-panel">
+
+        <div class="admin-panel-heading">
+            <span class="eyebrow">FICHA DE JUGADOR</span>
+            <h2>Datos del participante</h2>
+            <p>Completa la información del nuevo integrante.</p>
+        </div>
+
+        <div class="admin-registration-placeholder">
+            <span>✧</span>
+            <h3>Formulario de registro</h3>
+            <p>Preparado para configurar los datos del jugador.</p>
+        </div>
+
+    </div>
+
+</section>
+    
   </main>
 
   <footer class="footer">

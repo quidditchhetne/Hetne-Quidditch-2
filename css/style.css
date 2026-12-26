@@ -3598,3 +3598,76 @@ tr:hover td {
         padding: 22px 15px;
     }
 }
+
+/* =====================================
+   ESTADO DE LA COMPETICIÓN
+===================================== */
+
+.admin-status-section {
+    max-width: 1050px;
+    margin: 45px auto 30px;
+}
+
+.admin-status-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.admin-status-heading h2 {
+    color: #e5c783;
+    font-family: 'Cinzel', serif;
+    font-size: 23px;
+    margin: 12px 0;
+}
+
+.admin-status-heading p:not(.eyebrow) {
+    color: #aaa;
+    font-size: 13px;
+}
+
+.admin-status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.admin-status-card {
+    padding: 25px 15px;
+    text-align: center;
+    background: linear-gradient(145deg, #101b2a, #17283b);
+    border: 1px solid rgba(201, 164, 94, 0.4);
+    border-radius: 9px;
+}
+
+.admin-status-card > span {
+    display: block;
+    color: #d8b96f;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.admin-status-card h3 {
+    color: #e5c783;
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.admin-status-card strong {
+    display: block;
+    color: #f0d58c;
+    font-family: 'Cinzel', serif;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.admin-status-card small {
+    color: #aaa;
+    font-size: 11px;
+}
+
+@media (max-width: 700px) {
+    .admin-status-grid {
+        grid-template-columns: 1fr;
+    }
+}

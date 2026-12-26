@@ -3709,3 +3709,78 @@ tr:hover td {
     letter-spacing: 1px;
     margin: 35px auto;
 }
+
+/* =====================================
+   ACTIVIDAD ADMINISTRATIVA
+===================================== */
+
+.admin-activity-section {
+    max-width: 1050px;
+    margin: 55px auto 35px;
+}
+
+.admin-activity-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.admin-activity-heading h2 {
+    color: #e5c783;
+    font-family: 'Cinzel', serif;
+    font-size: 23px;
+    margin: 12px 0;
+}
+
+.admin-activity-heading p:not(.eyebrow) {
+    color: #aaa;
+    font-size: 13px;
+}
+
+.admin-activity-panel {
+    min-height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    box-sizing: border-box;
+
+    background: linear-gradient(145deg, #101b2a, #17283b);
+    border: 1px solid rgba(201, 164, 94, 0.45);
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.admin-activity-empty {
+    max-width: 500px;
+    text-align: center;
+}
+
+.admin-activity-empty span {
+    display: block;
+    color: #d8b96f;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.admin-activity-empty h3 {
+    color: #e5c783;
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.admin-activity-empty p {
+    color: #aaa;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+@media (max-width: 700px) {
+    .admin-activity-section {
+        margin: 40px 15px 30px;
+    }
+
+    .admin-activity-panel {
+        padding: 25px 18px;
+    }
+}

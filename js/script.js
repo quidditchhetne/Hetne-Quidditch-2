@@ -26,7 +26,74 @@ const navLinks = [
 const mainNav = document.getElementById("mainNav");
 const menuToggle = document.getElementById("menuToggle");
 
-function showPage(name) {
+
+async function showPage(name) {
+
+    // Proteger el apartado de Administración
+    if (name === "administracion") {
+
+        const { data: { session } } =
+            await hetneSupabase.auth.getSession();
+
+        if (!session) {
+            pages.forEach(page => {
+                page.classList.toggle(
+                    "active",
+                    page.id === "page-acceso"
+                );
+            });
+
+            history.replaceState(null, "", "#acceso");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            return;
+        }
+
+        const { data: profile, error } = await hetneSupabase
+            .from("profiles")
+            .select("role")
+            .eq("user_id", session.user.id)
+            .single();
+
+        if (error || profile?.role !== "admin") {
+            pages.forEach(page => {
+                page.classList.toggle(
+                    "active",
+                    page.id === "page-inicio"
+                );
+            });
+
+            history.replaceState(null, "", "#inicio");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            return;
+        }
+    }
+
+    const target = document.getElementById(`page-${name}`);
+
+    if (!target) return;
+
+    pages.forEach(page => {
+        page.classList.toggle("active", page === target);
+    });
+
+    document.querySelectorAll(".main-nav a").forEach(link => {
+        link.classList.toggle(
+            "active",
+            link.dataset.page === name
+        );
+    });
+
+    mainNav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+    history.replaceState(null, "", `#${name}`);
+}
+
 
   const target = document.getElementById(`page-${name}`);
 

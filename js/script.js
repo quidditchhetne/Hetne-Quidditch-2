@@ -695,13 +695,6 @@ if (playerNumber) {
    HETNE · INICIO DE SESIÓN
 ========================================== */
 
-const HETNE_SUPABASE_URL = "https://xcifpmilaxuzypprpiuxw.supabase.co";
-const HETNE_SUPABASE_KEY = "sb_publishable_0sGO39GBlEWsTISw8r7EJg_NwvnEzJ1";
-
-const hetneSupabase = window.supabase.createClient(
-    HETNE_SUPABASE_URL,
-    HETNE_SUPABASE_KEY
-);
 
 const loginForm = document.getElementById("hetne-login-form");
 const loginError = document.getElementById("login-error");

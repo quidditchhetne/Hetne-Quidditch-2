@@ -617,3 +617,32 @@ if (trainingButton && trainingWheel && trainingNumber) {
     });
 
 }
+
+
+/* =====================================
+   VISTA PREVIA DEL ID DE JUGADOR
+===================================== */
+
+const playerHouse = document.getElementById("player-house");
+const playerIdPreview = document.querySelector(
+    ".admin-form-preview strong"
+);
+
+if (playerHouse && playerIdPreview) {
+
+    playerHouse.addEventListener("change", () => {
+
+        const prefix = playerHouse.value;
+
+        if (!prefix) {
+            playerIdPreview.textContent =
+                "Se generará automáticamente";
+            return;
+        }
+
+        playerIdPreview.textContent =
+            `${prefix}-### · Siguiente número disponible`;
+
+    });
+
+}

@@ -689,3 +689,100 @@ if (playerNumber) {
     });
 
 }
+
+
+/* ==========================================
+   HETNE · INICIO DE SESIÓN
+========================================== */
+
+const HETNE_SUPABASE_URL = "https://xcifpmilaxuzypprpiuxw.supabase.co";
+const HETNE_SUPABASE_KEY = "sb_publishable_0sGO39GBlEWsTISw8r7EJg_NwvnEzJ1";
+
+const hetneSupabase = window.supabase.createClient(
+    HETNE_SUPABASE_URL,
+    HETNE_SUPABASE_KEY
+);
+
+const loginForm = document.getElementById("hetne-login-form");
+const loginError = document.getElementById("login-error");
+const loginButton = document.getElementById("login-submit");
+
+if (loginForm) {
+    loginForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const username = document
+            .getElementById("login-username")
+            .value.trim();
+
+        const password = document
+            .getElementById("login-password")
+            .value;
+
+        loginError.textContent = "";
+        loginError.classList.remove("visible");
+        loginButton.disabled = true;
+        loginButton.textContent = "COMPROBANDO ACCESO...";
+
+        try {
+            let session = null;
+
+            if (username.includes("@")) {
+                // Acceso de administradora mediante su correo
+                const { data, error } =
+                    await hetneSupabase.auth.signInWithPassword({
+                        email: username,
+                        password
+                    });
+
+                if (error || !data.session) {
+                    throw new Error("Usuario o contraseña incorrectos.");
+                }
+
+                session = data.session;
+
+            } else {
+                // Acceso de capitanes mediante nombre de usuario
+                const { data, error } =
+                    await hetneSupabase.functions.invoke("captain-login", {
+                        body: { username, password }
+                    });
+
+                if (error || !data?.success || !data.session) {
+                    throw new Error(
+                        data?.error || "Usuario o contraseña incorrectos."
+                    );
+                }
+
+                const { data: sessionData, error: sessionError } =
+                    await hetneSupabase.auth.setSession({
+                        access_token: data.session.access_token,
+                        refresh_token: data.session.refresh_token
+                    });
+
+                if (sessionError || !sessionData.session) {
+                    throw new Error("No se pudo iniciar la sesión.");
+                }
+
+                session = sessionData.session;
+            }
+
+            // Guardar sesión mediante Supabase
+            if (session) {
+                window.location.hash = "acceso";
+                loginError.textContent =
+                    "Sesión iniciada. Estamos preparando tu acceso.";
+                loginError.classList.add("visible");
+            }
+
+        } catch (error) {
+            loginError.textContent =
+                error.message || "No se pudo iniciar sesión.";
+            loginError.classList.add("visible");
+
+        } finally {
+            loginButton.disabled = false;
+            loginButton.textContent = "✦ INICIAR SESIÓN ✦";
+        }
+    });
+}

@@ -95,33 +95,6 @@ async function showPage(name) {
 }
 
 
-  const target = document.getElementById(`page-${name}`);
-
-  if (!target) return;
-
-  pages.forEach(page => {
-    page.classList.toggle("active", page === target);
-  });
-
-  document.querySelectorAll(".main-nav a").forEach(link => {
-    link.classList.toggle(
-      "active",
-      link.dataset.page === name
-    );
-  });
-
-  mainNav.classList.remove("open");
-
-  menuToggle.setAttribute("aria-expanded", "false");
-
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-
-  history.replaceState(null, "", `#${name}`);
-}
-
 navLinks.forEach(link => {
 
   link.addEventListener("click", event => {

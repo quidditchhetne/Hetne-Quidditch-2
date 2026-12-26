@@ -828,12 +828,30 @@ if (loginForm) {
             }
 
             // Guardar sesión mediante Supabase
-            if (session) {
-                window.location.hash = "acceso";
-                loginError.textContent =
-                    "Sesión iniciada. Estamos preparando tu acceso.";
-                loginError.classList.add("visible");
-            }
+            // Acceso correcto
+if (session) {
+    loginError.textContent = "";
+    loginError.classList.remove("visible");
+
+    const { data: profile, error: profileError } =
+        await hetneSupabase
+            .from("profiles")
+            .select("role, house")
+            .eq("user_id", session.user.id)
+            .single();
+
+    if (profileError || !profile) {
+        throw new Error("No se pudo verificar tu perfil.");
+    }
+
+    if (profile.role === "admin") {
+        showPage("administracion");
+    } else if (profile.role === "captain") {
+        showPage("capitan");
+    } else {
+        throw new Error("No tienes permisos de acceso.");
+    }
+}
 
         } catch (error) {
             loginError.textContent =

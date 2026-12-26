@@ -4131,3 +4131,12 @@ tr:hover td {
         font-size: 25px;
     }
 }
+
+/* Control de visibilidad del acceso privado */
+.page.login-page {
+    display: none;
+}
+
+.page.login-page.active {
+    display: flex;
+}

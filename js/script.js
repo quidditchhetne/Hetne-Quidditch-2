@@ -646,3 +646,32 @@ if (playerHouse && playerIdPreview) {
     });
 
 }
+
+
+/* =====================================
+   VALIDACIÓN DEL DORSAL
+===================================== */
+
+const playerNumber = document.getElementById("player-number");
+
+if (playerNumber) {
+
+    playerNumber.addEventListener("input", () => {
+
+        // Solo permitir números
+        playerNumber.value = playerNumber.value
+            .replace(/\D/g, "")
+            .slice(0, 2);
+
+        // Mantener dos dígitos
+        if (playerNumber.value.length === 1) {
+            playerNumber.setCustomValidity(
+                "El dorsal debe tener dos cifras."
+            );
+        } else {
+            playerNumber.setCustomValidity("");
+        }
+
+    });
+
+}

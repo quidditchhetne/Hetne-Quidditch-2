@@ -1045,11 +1045,72 @@
             <p>Completa la información del nuevo integrante.</p>
         </div>
 
-        <div class="admin-registration-placeholder">
-            <span>✧</span>
-            <h3>Formulario de registro</h3>
-            <p>Preparado para configurar los datos del jugador.</p>
+        
+<form id="player-registration-form">
+
+    <div class="admin-form-grid">
+
+        <div class="admin-form-field">
+            <label for="player-name">Nombre del personaje</label>
+            <input
+                type="text"
+                id="player-name"
+                placeholder="Nombre y apellidos"
+                required
+            >
         </div>
+
+        <div class="admin-form-field">
+            <label for="player-house">Casa</label>
+            <select id="player-house" required>
+                <option value="">Seleccionar casa</option>
+                <option value="GRY">Gryffindor</option>
+                <option value="SLY">Slytherin</option>
+                <option value="RAV">Ravenclaw</option>
+                <option value="HUF">Hufflepuff</option>
+            </select>
+        </div>
+
+        <div class="admin-form-field">
+            <label for="player-number">Dorsal</label>
+            <input
+                type="number"
+                id="player-number"
+                min="1"
+                max="99"
+                placeholder="Ej. 09"
+                required
+            >
+        </div>
+
+        <div class="admin-form-field">
+            <label for="player-position">Posición</label>
+            <select id="player-position" required>
+                <option value="">Seleccionar posición</option>
+                <option value="Cazador">Cazador</option>
+                <option value="Golpeador">Golpeador</option>
+                <option value="Guardián">Guardián</option>
+                <option value="Buscador">Buscador</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="admin-form-preview">
+        <span>IDENTIFICADOR PERSONAL</span>
+        <strong>Se generará automáticamente</strong>
+    </div>
+
+    <div class="admin-form-footer">
+        <span>Estado inicial: pendiente de autorización</span>
+
+        <button type="submit" class="admin-submit-btn">
+            ✦ REGISTRAR JUGADOR ✦
+        </button>
+    </div>
+
+</form>
+
 
     </div>
 

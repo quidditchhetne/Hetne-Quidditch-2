@@ -3972,3 +3972,162 @@ tr:hover td {
     color: #aaa;
     font-size: 12px;
 }
+
+
+/* ==========================================
+   HETNE · ACCESO PRIVADO
+========================================== */
+
+.login-page {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 70px 20px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 470px;
+    padding: 45px 38px;
+    background:
+        linear-gradient(145deg, rgba(24, 28, 36, 0.98), rgba(10, 12, 17, 0.98));
+    border: 1px solid rgba(197, 170, 112, 0.45);
+    border-radius: 8px;
+    box-shadow: 0 15px 55px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+.login-eyebrow {
+    color: var(--gold-light);
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.login-container h1 {
+    color: var(--gold-light);
+    font-family: var(--font-title);
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.login-description {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+}
+
+.login-divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.login-divider::before,
+.login-divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(90deg, transparent, var(--gold-dark));
+}
+
+.login-divider::after {
+    transform: rotate(180deg);
+}
+
+.login-field {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.login-field label {
+    display: block;
+    color: var(--gold-light);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-bottom: 9px;
+}
+
+.login-field input {
+    width: 100%;
+    padding: 14px;
+    color: var(--white);
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(197, 170, 112, 0.3);
+    border-radius: 4px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    outline: none;
+    transition: var(--transition);
+}
+
+.login-field input:focus {
+    border-color: var(--gold-light);
+    box-shadow: 0 0 12px rgba(197, 170, 112, 0.12);
+}
+
+.login-submit {
+    width: 100%;
+    padding: 15px;
+    margin-top: 12px;
+    color: #17120a;
+    background: linear-gradient(135deg, #e5c783, #b99550);
+    border: 1px solid var(--gold-light);
+    border-radius: 4px;
+    font-family: var(--font-title);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.login-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(197, 170, 112, 0.25);
+}
+
+.login-submit:disabled {
+    opacity: 0.5;
+    cursor: wait;
+    transform: none;
+}
+
+.login-error {
+    display: none;
+    margin-top: 18px;
+    padding: 12px;
+    color: #f0aaaa;
+    background: rgba(120, 25, 25, 0.15);
+    border: 1px solid rgba(180, 70, 70, 0.35);
+    border-radius: 4px;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.login-error.visible {
+    display: block;
+}
+
+.login-footer {
+    margin-top: 28px;
+    color: #777;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+@media (max-width: 600px) {
+    .login-container {
+        padding: 35px 22px;
+    }
+
+    .login-container h1 {
+        font-size: 25px;
+    }
+}

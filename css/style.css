@@ -3413,3 +3413,32 @@ tr:hover td {
         padding: 35px 15px;
     }
 }
+
+
+/* MOVIMIENTO DE LA RULETA DE ENTRENAMIENTO */
+
+#page-ruleta-entrenamiento .roulette-number-wheel {
+    transform: rotate(0deg);
+    will-change: transform;
+}
+
+/* BOTÓN DURANTE EL GIRO */
+
+.roulette-spin-btn:disabled {
+    opacity: .55;
+    cursor: wait;
+    transform: none;
+}
+
+/* RESULTADO: SOLO EL NÚMERO */
+
+#training-result {
+    display: grid;
+    place-items: center;
+    min-height: 100px;
+}
+
+#training-result .result-number {
+    font-size: 48px;
+    color: #e8ce8e;
+}

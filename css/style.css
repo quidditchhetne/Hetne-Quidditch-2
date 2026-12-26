@@ -4140,3 +4140,69 @@ tr:hover td {
 .page.login-page.active {
     display: flex;
 }
+
+/* GESTIÓN DE CAPITANES */
+
+.captains-management-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    padding: 25px;
+}
+
+.captain-management-card {
+    padding: 30px;
+    border: 1px solid var(--gold-dark);
+    border-radius: 12px;
+    background: #101820;
+    text-align: left;
+}
+
+.captain-management-card h3 {
+    color: #e5cb83;
+    font-family: 'Cinzel', serif;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.captain-management-card p {
+    color: #aaa;
+    margin-bottom: 20px;
+}
+
+.captain-management-card label {
+    display: block;
+    color: #d7c18a;
+    margin: 15px 0 7px;
+}
+
+.captain-management-card input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #66552f;
+    border-radius: 6px;
+    background: #080d13;
+    color: white;
+}
+
+.captain-management-card button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px;
+    border: 1px solid #b99a50;
+    border-radius: 6px;
+    background: #a48643;
+    color: #080808;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.captain-management-card button:hover {
+    background: #d5b96e;
+}
+
+@media (max-width: 700px) {
+    .captains-management-grid {
+        grid-template-columns: 1fr;
+    }
+}

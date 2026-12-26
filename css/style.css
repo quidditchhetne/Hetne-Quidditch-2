@@ -3851,6 +3851,123 @@ tr:hover td {
 #page-admin-registrar .admin-page-intro > p:not(.eyebrow) {
     color: #b8b8b8;
 }
+
+/* =====================================
+   FORMULARIO DE REGISTRO HETNE
+===================================== */
+
+#player-registration-form {
+    margin-top: 35px;
+}
+
+.admin-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.admin-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.admin-form-field label {
+    color: #e5c783;
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+}
+
+.admin-form-field input,
+.admin-form-field select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px;
+    color: #eee2c2;
+    background: #0b1725;
+    border: 1px solid rgba(201, 164, 94, 0.45);
+    border-radius: 6px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    outline: none;
+}
+
+.admin-form-field input:focus,
+.admin-form-field select:focus {
+    border-color: #e5c783;
+    box-shadow: 0 0 10px rgba(229, 199, 131, 0.15);
+}
+
+.admin-form-field input::placeholder {
+    color: #777f8b;
+}
+
+.admin-form-preview {
+    margin-top: 30px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    background: rgba(8, 17, 29, 0.55);
+    border: 1px solid rgba(201, 164, 94, 0.3);
+    border-radius: 7px;
+}
+
+.admin-form-preview span {
+    color: #c9ad72;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.admin-form-preview strong {
+    color: #e5c783;
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+}
+
+.admin-form-footer {
+    margin-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.admin-form-footer > span {
+    color: #aaa;
+    font-size: 11px;
+}
+
+.admin-submit-btn {
+    padding: 15px 25px;
+    color: #17120a;
+    background: linear-gradient(135deg, #e5c783, #b99550);
+    border: 1px solid #e5c783;
+    border-radius: 4px;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.admin-submit-btn:hover {
+    box-shadow: 0 0 18px rgba(229, 199, 131, 0.3);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 700px) {
+    .admin-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-form-footer {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+}
 .admin-registration-placeholder p {
     color: #aaa;
     font-size: 12px;

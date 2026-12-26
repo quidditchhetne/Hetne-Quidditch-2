@@ -3671,3 +3671,41 @@ tr:hover td {
         grid-template-columns: 1fr;
     }
 }
+
+/* CABECERA ADMINISTRACIÓN */
+
+#page-administracion .admin-page-intro {
+    text-align: center;
+    margin: 45px auto 35px;
+}
+
+#page-administracion .admin-page-intro .eyebrow {
+    color: #d8b96f;
+    letter-spacing: 3px;
+}
+
+#page-administracion .admin-page-intro h1 {
+    color: #e5c783;
+    font-family: 'Cinzel', serif;
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+#page-administracion .admin-page-intro > p:not(.eyebrow) {
+    color: #b8b8b8;
+    font-size: 14px;
+}
+
+#page-administracion .admin-ornament {
+    max-width: 650px;
+    margin: 30px auto 0;
+}
+
+#page-administracion .admin-notice {
+    text-align: center;
+    color: #c9ad72;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin: 35px auto;
+}

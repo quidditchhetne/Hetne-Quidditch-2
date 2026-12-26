@@ -3511,3 +3511,90 @@ tr:hover td {
     text-shadow: 0 0 10px rgba(229, 199, 131, 0.25);
     margin-bottom: 16px;
 }
+
+/* =====================================
+   ADMINISTRACIÓN - REGISTRO DE JUGADORES
+===================================== */
+
+.admin-player-panel {
+    max-width: 1050px;
+    margin: 35px auto;
+    padding: 35px;
+    background: linear-gradient(145deg, #101b2a, #17283b);
+    border: 1px solid rgba(201, 164, 94, 0.55);
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+.admin-panel-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.admin-panel-heading h2 {
+    color: #e5c783;
+    font-family: 'Cinzel', serif;
+    font-size: 27px;
+    margin: 12px 0;
+}
+
+.admin-panel-heading p {
+    color: #b8b8b8;
+    font-size: 13px;
+}
+
+.admin-player-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.admin-action-card {
+    min-height: 165px;
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    background: rgba(8, 17, 29, 0.65);
+    border: 1px solid rgba(201, 164, 94, 0.4);
+    border-radius: 9px;
+
+    color: #e5c783;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.admin-action-card:hover {
+    border-color: #e5c783;
+    background: rgba(201, 164, 94, 0.09);
+    transform: translateY(-4px);
+}
+
+.admin-action-card span {
+    font-size: 27px;
+    color: #d8b96f;
+}
+
+.admin-action-card strong {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+}
+
+.admin-action-card small {
+    color: #aaa;
+    font-size: 11px;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .admin-player-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-player-panel {
+        padding: 22px 15px;
+    }
+}

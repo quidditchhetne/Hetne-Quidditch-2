@@ -3830,6 +3830,27 @@ tr:hover td {
     margin-bottom: 10px;
 }
 
+/* CABECERA DE REGISTRO DE JUGADORES */
+
+#page-admin-registrar .admin-page-intro {
+    text-align: center;
+    margin: 35px auto;
+}
+
+#page-admin-registrar .admin-page-intro h1 {
+    color: #e5c783;
+    font-family: 'Cinzel', serif;
+    font-size: 38px;
+}
+
+#page-admin-registrar .admin-page-intro .eyebrow {
+    color: #d8b96f;
+    letter-spacing: 3px;
+}
+
+#page-admin-registrar .admin-page-intro > p:not(.eyebrow) {
+    color: #b8b8b8;
+}
 .admin-registration-placeholder p {
     color: #aaa;
     font-size: 12px;

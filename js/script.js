@@ -555,3 +555,65 @@ if (
   showPage(initialPage);
 
 }
+
+
+/* =====================================
+   RULETA DE ENTRENAMIENTO
+===================================== */
+
+const trainingButton = document.querySelector(
+    "#page-ruleta-entrenamiento .roulette-spin-btn"
+);
+
+const trainingWheel = document.querySelector(
+    "#page-ruleta-entrenamiento .roulette-number-wheel"
+);
+
+const trainingNumber = document.querySelector(
+    "#training-result .result-number"
+);
+
+let trainingRotation = 0;
+let trainingSpinning = false;
+
+if (trainingButton && trainingWheel && trainingNumber) {
+
+    trainingButton.addEventListener("click", () => {
+
+        if (trainingSpinning) return;
+
+        trainingSpinning = true;
+        trainingButton.disabled = true;
+
+        const result = Math.floor(Math.random() * 20) + 1;
+
+        const numberAngle = (result - 1) * 18;
+
+        const currentAngle = (
+            (trainingRotation % 360) + 360
+        ) % 360;
+
+        const correction = (
+            360 - numberAngle - currentAngle + 360
+        ) % 360;
+
+        trainingRotation += 360 * 5 + correction;
+
+        trainingWheel.style.transition =
+            "transform 5s cubic-bezier(0.12, 0.75, 0.15, 1)";
+
+        trainingWheel.style.transform =
+            `rotate(${trainingRotation}deg)`;
+
+        setTimeout(() => {
+
+            trainingNumber.textContent = result;
+
+            trainingSpinning = false;
+            trainingButton.disabled = false;
+
+        }, 5100);
+
+    });
+
+}

@@ -4206,3 +4206,20 @@ tr:hover td {
         grid-template-columns: 1fr;
     }
 }
+
+/* Título de gestión de capitanes */
+#page-admin-capitanes .page-intro h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: #d6b96c;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 12px rgba(214, 185, 108, 0.22);
+}
+
+@media (max-width: 700px) {
+    #page-admin-capitanes .page-intro h1 {
+        font-size: 28px;
+    }
+}

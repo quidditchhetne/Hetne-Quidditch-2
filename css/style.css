@@ -3499,3 +3499,15 @@ tr:hover td {
     color: #aaa096;
     font-size: 11px;
 }
+
+/* TÍTULO DEL IDENTIFICADOR */
+
+.match-player-identification label {
+    color: #e5c783;
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-shadow: 0 0 10px rgba(229, 199, 131, 0.25);
+    margin-bottom: 16px;
+}

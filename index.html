@@ -1221,19 +1221,109 @@
             <p>Gestiona los accesos de cada casa.</p>
         </div>
 
-        <div class="admin-activity-panel">
+       <div class="admin-activity-panel">
 
-            <div class="admin-activity-empty">
-                <span>♟</span>
-                <h3>Gestión de cuentas</h3>
-                <p>
-                    Aquí podrás crear las cuentas,
-                    asignar contraseñas y gestionar
-                    los accesos de los capitanes.
-                </p>
-            </div>
+    <div class="captains-management-grid">
 
+        <!-- GRYFFINDOR -->
+        <div class="captain-management-card gryffindor-card">
+            <h3>🦁 Gryffindor</h3>
+            <p>Capitán de Gryffindor</p>
+
+            <form id="form-captain-gryffindor">
+                <label>Usuario</label>
+                <input value="capitan_gryffindor" readonly>
+
+                <label>Contraseña</label>
+                <input type="password"
+                    id="password-gryffindor"
+                    minlength="8"
+                    placeholder="Nueva contraseña"
+                    required>
+
+                <button type="submit">
+                    Crear cuenta
+                </button>
+
+                <p id="status-gryffindor"></p>
+            </form>
         </div>
+
+        <!-- SLYTHERIN -->
+        <div class="captain-management-card slytherin-card">
+            <h3>🐍 Slytherin</h3>
+            <p>Capitán de Slytherin</p>
+
+            <form id="form-captain-slytherin">
+                <label>Usuario</label>
+                <input value="capitan_slytherin" readonly>
+
+                <label>Contraseña</label>
+                <input type="password"
+                    id="password-slytherin"
+                    minlength="8"
+                    placeholder="Nueva contraseña"
+                    required>
+
+                <button type="submit">
+                    Crear cuenta
+                </button>
+
+                <p id="status-slytherin"></p>
+            </form>
+        </div>
+
+        <!-- RAVENCLAW -->
+        <div class="captain-management-card ravenclaw-card">
+            <h3>🦅 Ravenclaw</h3>
+            <p>Capitán de Ravenclaw</p>
+
+            <form id="form-captain-ravenclaw">
+                <label>Usuario</label>
+                <input value="capitan_ravenclaw" readonly>
+
+                <label>Contraseña</label>
+                <input type="password"
+                    id="password-ravenclaw"
+                    minlength="8"
+                    placeholder="Nueva contraseña"
+                    required>
+
+                <button type="submit">
+                    Crear cuenta
+                </button>
+
+                <p id="status-ravenclaw"></p>
+            </form>
+        </div>
+
+        <!-- HUFFLEPUFF -->
+        <div class="captain-management-card hufflepuff-card">
+            <h3>🦡 Hufflepuff</h3>
+            <p>Capitán de Hufflepuff</p>
+
+            <form id="form-captain-hufflepuff">
+                <label>Usuario</label>
+                <input value="capitan_hufflepuff" readonly>
+
+                <label>Contraseña</label>
+                <input type="password"
+                    id="password-hufflepuff"
+                    minlength="8"
+                    placeholder="Nueva contraseña"
+                    required>
+
+                <button type="submit">
+                    Crear cuenta
+                </button>
+
+                <p id="status-hufflepuff"></p>
+            </form>
+        </div>
+
+    </div>
+
+</div>
 
     </div>
 

@@ -823,7 +823,7 @@ if (session) {
     throw new Error("No tienes permisos de acceso.");
 }
 
-
+}
         } catch (error) {
             loginError.textContent =
                 error.message || "No se pudo iniciar sesión.";

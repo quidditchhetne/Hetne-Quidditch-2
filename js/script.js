@@ -836,3 +836,28 @@ if (session) {
     });
 }
 
+// =====================================
+// CERRAR SESIÓN DE ADMINISTRACIÓN
+// =====================================
+
+const adminLogoutButton = document.getElementById("admin-logout-btn");
+
+if (adminLogoutButton) {
+    adminLogoutButton.addEventListener("click", async () => {
+        adminLogoutButton.disabled = true;
+        adminLogoutButton.textContent = "CERRANDO SESIÓN...";
+
+        const { error } = await hetneSupabase.auth.signOut();
+
+        if (error) {
+            alert("No se pudo cerrar la sesión. Inténtalo de nuevo.");
+            adminLogoutButton.disabled = false;
+            adminLogoutButton.textContent = "✦ CERRAR SESIÓN";
+            return;
+        }
+
+        showPage("acceso");
+        adminLogoutButton.disabled = false;
+        adminLogoutButton.textContent = "✦ CERRAR SESIÓN";
+    });
+}

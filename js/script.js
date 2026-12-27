@@ -818,13 +818,11 @@ if (session) {
     }
 
     if (profile.role === "admin") {
-        showPage("administracion");
-    } else if (profile.role === "captain") {
-        showPage("capitan");
-    } else {
-        throw new Error("No tienes permisos de acceso.");
-    }
+    showPage("administracion");
+} else {
+    throw new Error("No tienes permisos de acceso.");
 }
+
 
         } catch (error) {
             loginError.textContent =

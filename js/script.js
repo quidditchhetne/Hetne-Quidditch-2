@@ -1438,3 +1438,79 @@ if (snitchAdminForm) {
     });
 
 }
+
+/* =====================================
+   BUSCASNITCH · ACCESO DE BUSCADORES
+===================================== */
+
+const snitchPlayerAccess = document.getElementById("snitch-player-access");
+
+if (snitchPlayerAccess) {
+
+    const snitchPlayerCode = document.getElementById("snitch-player-code");
+    const snitchPlayerPin = document.getElementById("snitch-player-pin");
+    const snitchPlayerMessage = document.getElementById("snitch-player-message");
+
+    snitchPlayerAccess.addEventListener("click", async () => {
+
+        const code = snitchPlayerCode.value.trim().toUpperCase();
+        const pin = snitchPlayerPin.value.trim();
+
+        if (!code || !/^\d{6}$/.test(pin)) {
+            snitchPlayerMessage.textContent =
+                "Introduce tu código y tu PIN de seis cifras.";
+            return;
+        }
+
+        snitchPlayerAccess.disabled = true;
+        snitchPlayerMessage.textContent = "Verificando identidad...";
+
+        try {
+
+            const { data: match, error: matchError } =
+                await hetneSupabase.rpc("get_active_snitch_match");
+
+            if (matchError) throw matchError;
+
+            if (!match.active) {
+                throw new Error("No hay ningún partido BuscaSnitch activo.");
+            }
+
+            const { data: board, error: boardError } =
+                await hetneSupabase.rpc("get_snitch_board", {
+                    p_match_id: match.match_id,
+                    p_player_code: code,
+                    p_pin: pin
+                });
+
+            if (boardError) throw boardError;
+
+            window.hetneSnitchSession = {
+                matchId: match.match_id,
+                playerCode: code,
+                pin: pin
+            };
+
+            snitchPlayerMessage.textContent =
+                `Acceso correcto. ${board.home_house} contra ${board.away_house}.`;
+
+            if (typeof loadSharedSnitchBoard === "function") {
+                await loadSharedSnitchBoard(board);
+            }
+
+        } catch (error) {
+
+            console.error("Error accediendo a BuscaSnitch:", error);
+
+            snitchPlayerMessage.textContent =
+                error.message || "No se pudo acceder al partido.";
+
+        } finally {
+
+            snitchPlayerAccess.disabled = false;
+
+        }
+
+    });
+
+}

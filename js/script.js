@@ -1104,6 +1104,119 @@ const matchHistoryContent = document.getElementById(
     "match-history-content"
 );
 
+const historyPlayerFilter = document.getElementById(
+    "history-player-filter"
+);
+
+const historyHouseFilter = document.getElementById(
+    "history-house-filter"
+);
+
+const historyDateFilter = document.getElementById(
+    "history-date-filter"
+);
+
+const clearHistoryFilters = document.getElementById(
+    "clear-history-filters"
+);
+
+let matchHistoryData = [];
+
+const historyHouseNames = {
+    GRY: "Gryffindor",
+    SLY: "Slytherin",
+    RAV: "Ravenclaw",
+    HUF: "Hufflepuff"
+};
+
+function renderMatchHistory() {
+
+    if (!matchHistoryContent) return;
+
+    const playerSearch = historyPlayerFilter.value
+        .trim()
+        .toLowerCase();
+
+    const selectedHouse = historyHouseFilter.value;
+    const selectedDate = historyDateFilter.value;
+
+    const filtered = matchHistoryData.filter(roll => {
+
+        const playerText =
+            `${roll.character_name} ${roll.player_code}`.toLowerCase();
+
+        const playerMatches = playerText.includes(playerSearch);
+
+        const houseMatches =
+            !selectedHouse || roll.house === selectedHouse;
+
+        const date = new Date(roll.created_at);
+
+        const localDate = [
+            date.getFullYear(),
+            String(date.getMonth() + 1).padStart(2, "0"),
+            String(date.getDate()).padStart(2, "0")
+        ].join("-");
+
+        const dateMatches =
+            !selectedDate || localDate === selectedDate;
+
+        return playerMatches && houseMatches && dateMatches;
+    });
+
+    matchHistoryContent.innerHTML = "";
+
+    if (filtered.length === 0) {
+        matchHistoryContent.textContent =
+            "No se encontraron tiradas con esos filtros.";
+        return;
+    }
+
+    const table = document.createElement("table");
+    table.className = "match-history-table";
+
+    table.innerHTML = `
+        <thead>
+            <tr>
+                <th>Jugador</th>
+                <th>Casa</th>
+                <th>Dorsal</th>
+                <th>Posición</th>
+                <th>Resultado</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    `;
+
+    const tbody = table.querySelector("tbody");
+
+    filtered.forEach(roll => {
+
+        const row = document.createElement("tr");
+
+        const values = [
+            `${roll.character_name} (${roll.player_code})`,
+            historyHouseNames[roll.house] || roll.house,
+            roll.dorsal,
+            roll.position,
+            roll.result_number,
+            new Date(roll.created_at).toLocaleString("es-ES")
+        ];
+
+        values.forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        tbody.appendChild(row);
+    });
+
+    matchHistoryContent.appendChild(table);
+
+}
+
 async function loadMatchHistory() {
 
     if (!matchHistoryButton || !matchHistoryContent) return;
@@ -1119,64 +1232,9 @@ async function loadMatchHistory() {
 
         if (error) throw error;
 
-        matchHistoryContent.innerHTML = "";
+        matchHistoryData = Array.isArray(data) ? data : [];
 
-        if (!data || data.length === 0) {
-            matchHistoryContent.textContent =
-                "Todavía no hay tiradas oficiales registradas.";
-            return;
-        }
-
-        const table = document.createElement("table");
-        table.className = "match-history-table";
-
-        table.innerHTML = `
-            <thead>
-                <tr>
-                    <th>Jugador</th>
-                    <th>Casa</th>
-                    <th>Dorsal</th>
-                    <th>Posición</th>
-                    <th>Resultado</th>
-                    <th>Fecha</th>
-                </tr>
-            </thead>
-            <tbody></tbody>
-        `;
-
-        const tbody = table.querySelector("tbody");
-
-        const houseNames = {
-            GRY: "Gryffindor",
-            SLY: "Slytherin",
-            RAV: "Ravenclaw",
-            HUF: "Hufflepuff"
-        };
-
-        data.forEach(roll => {
-
-            const row = document.createElement("tr");
-
-            const values = [
-                `${roll.character_name} (${roll.player_code})`,
-                houseNames[roll.house] || roll.house,
-                roll.dorsal,
-                roll.position,
-                roll.result_number,
-                new Date(roll.created_at).toLocaleString("es-ES")
-            ];
-
-            values.forEach(value => {
-                const cell = document.createElement("td");
-                cell.textContent = value;
-                row.appendChild(cell);
-            });
-
-            tbody.appendChild(row);
-
-        });
-
-        matchHistoryContent.appendChild(table);
+        renderMatchHistory();
 
     } catch (error) {
 
@@ -1195,4 +1253,28 @@ async function loadMatchHistory() {
 
 if (matchHistoryButton) {
     matchHistoryButton.addEventListener("click", loadMatchHistory);
+}
+
+if (historyPlayerFilter) {
+    historyPlayerFilter.addEventListener("input", renderMatchHistory);
+}
+
+if (historyHouseFilter) {
+    historyHouseFilter.addEventListener("change", renderMatchHistory);
+}
+
+if (historyDateFilter) {
+    historyDateFilter.addEventListener("change", renderMatchHistory);
+}
+
+if (clearHistoryFilters) {
+    clearHistoryFilters.addEventListener("click", () => {
+
+        historyPlayerFilter.value = "";
+        historyHouseFilter.value = "";
+        historyDateFilter.value = "";
+
+        renderMatchHistory();
+
+    });
 }

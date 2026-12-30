@@ -1091,3 +1091,108 @@ if (playerRegistrationForm) {
     });
 
 }
+
+/* =====================================
+   HISTORIAL OFICIAL DE TIRADAS
+===================================== */
+
+const matchHistoryButton = document.getElementById(
+    "refresh-match-history"
+);
+
+const matchHistoryContent = document.getElementById(
+    "match-history-content"
+);
+
+async function loadMatchHistory() {
+
+    if (!matchHistoryButton || !matchHistoryContent) return;
+
+    matchHistoryButton.disabled = true;
+    matchHistoryButton.textContent = "CARGANDO HISTORIAL...";
+
+    try {
+
+        const { data, error } = await hetneSupabase.rpc(
+            "get_match_roll_history"
+        );
+
+        if (error) throw error;
+
+        matchHistoryContent.innerHTML = "";
+
+        if (!data || data.length === 0) {
+            matchHistoryContent.textContent =
+                "Todavía no hay tiradas oficiales registradas.";
+            return;
+        }
+
+        const table = document.createElement("table");
+        table.className = "match-history-table";
+
+        table.innerHTML = `
+            <thead>
+                <tr>
+                    <th>Jugador</th>
+                    <th>Casa</th>
+                    <th>Dorsal</th>
+                    <th>Posición</th>
+                    <th>Resultado</th>
+                    <th>Fecha</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        `;
+
+        const tbody = table.querySelector("tbody");
+
+        const houseNames = {
+            GRY: "Gryffindor",
+            SLY: "Slytherin",
+            RAV: "Ravenclaw",
+            HUF: "Hufflepuff"
+        };
+
+        data.forEach(roll => {
+
+            const row = document.createElement("tr");
+
+            const values = [
+                `${roll.character_name} (${roll.player_code})`,
+                houseNames[roll.house] || roll.house,
+                roll.dorsal,
+                roll.position,
+                roll.result_number,
+                new Date(roll.created_at).toLocaleString("es-ES")
+            ];
+
+            values.forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+            });
+
+            tbody.appendChild(row);
+
+        });
+
+        matchHistoryContent.appendChild(table);
+
+    } catch (error) {
+
+        console.error("Error cargando el historial:", error);
+
+        matchHistoryContent.textContent =
+            "No se pudo cargar el historial. Comprueba tu sesión de administrador.";
+
+    } finally {
+
+        matchHistoryButton.disabled = false;
+        matchHistoryButton.textContent = "✦ ACTUALIZAR HISTORIAL ✦";
+
+    }
+}
+
+if (matchHistoryButton) {
+    matchHistoryButton.addEventListener("click", loadMatchHistory);
+}

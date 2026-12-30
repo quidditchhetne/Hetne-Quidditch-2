@@ -853,6 +853,10 @@ const matchMessage = document.querySelector(
     "#match-result .result-message"
 );
 
+const matchPlayerDetails = document.getElementById(
+    "match-player-details"
+);
+
 const matchPlayerId = document.getElementById("match-player-id");
 const matchPlayerPin = document.getElementById("match-player-pin");
 
@@ -958,8 +962,8 @@ if (matchButton && matchWheel && matchNumber) {
 
                 matchNumber.textContent = result;
 
-                matchMessage.textContent =
-                    `${data.character_name} · ${data.house} · Dorsal ${data.dorsal} · ${data.position}`;
+                matchPlayerDetails.textContent =
+    `${data.character_name} · ${data.house} · Dorsal ${data.dorsal} · ${data.position}`;
 
                 matchPlayerPin.value = "";
 

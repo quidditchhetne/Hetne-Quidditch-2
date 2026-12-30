@@ -1331,6 +1331,36 @@
         ✦ ACTUALIZAR HISTORIAL ✦
     </button>
 
+<div class="match-history-filters">
+
+    <input
+        type="text"
+        id="history-player-filter"
+        placeholder="Buscar jugador o identificador..."
+    >
+
+    <select id="history-house-filter">
+        <option value="">Todas las casas</option>
+        <option value="GRY">Gryffindor</option>
+        <option value="SLY">Slytherin</option>
+        <option value="RAV">Ravenclaw</option>
+        <option value="HUF">Hufflepuff</option>
+    </select>
+
+    <input
+        type="date"
+        id="history-date-filter"
+    >
+
+    <button
+        type="button"
+        id="clear-history-filters"
+    >
+        LIMPIAR FILTROS
+    </button>
+
+</div>
+          
     <div id="match-history-content">
         <p>El historial aparecerá aquí.</p>
     </div>

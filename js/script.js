@@ -1278,3 +1278,86 @@ if (clearHistoryFilters) {
 
     });
 }
+
+/* =====================================
+   BUSCASNITCH · MINIJUEGO 5 × 5
+===================================== */
+
+const snitchBoard = document.getElementById("snitch-board");
+const snitchStartButton = document.getElementById("snitch-start-btn");
+const snitchGameMessage = document.getElementById("snitch-game-message");
+const snitchAttemptCount = document.getElementById("snitch-attempt-count");
+
+if (snitchBoard && snitchStartButton && snitchGameMessage && snitchAttemptCount) {
+
+    let hiddenSnitch = -1;
+    let discoveredCells = 0;
+    let snitchGameActive = false;
+
+    function startSnitchSearch() {
+
+        hiddenSnitch = Math.floor(Math.random() * 25);
+        discoveredCells = 0;
+        snitchGameActive = true;
+
+        snitchAttemptCount.textContent = "0";
+        snitchGameMessage.textContent =
+            "La búsqueda ha comenzado. Elige una casilla.";
+
+        snitchBoard.innerHTML = "";
+
+        for (let index = 0; index < 25; index++) {
+
+            const cell = document.createElement("button");
+
+            cell.type = "button";
+            cell.className = "snitch-cell";
+            cell.textContent = "✦";
+            cell.setAttribute("aria-label", `Casilla ${index + 1}, oculta`);
+
+            cell.addEventListener("click", () => {
+
+                if (!snitchGameActive || cell.disabled) return;
+
+                cell.disabled = true;
+                discoveredCells++;
+
+                snitchAttemptCount.textContent = discoveredCells;
+
+                if (index === hiddenSnitch) {
+
+                    cell.textContent = "✧";
+                    cell.classList.add("snitch-found");
+
+                    snitchGameMessage.textContent =
+                        `¡Has encontrado la Snitch Dorada en ${discoveredCells} casillas!`;
+
+                    snitchGameActive = false;
+                    snitchStartButton.textContent = "✦ VOLVER A JUGAR ✦";
+
+                } else {
+
+                    cell.textContent = "·";
+                    cell.classList.add("snitch-empty");
+
+                    if (discoveredCells === 25) {
+
+                        snitchGameMessage.textContent =
+                            "No has encontrado la Snitch. Inténtalo de nuevo.";
+
+                        snitchGameActive = false;
+
+                        snitchStartButton.textContent =
+                            "✦ INTENTAR DE NUEVO ✦";
+                    }
+                }
+            });
+
+            snitchBoard.appendChild(cell);
+        }
+
+        snitchStartButton.textContent = "✦ NUEVA BÚSQUEDA ✦";
+    }
+
+    snitchStartButton.addEventListener("click", startSnitchSearch);
+}

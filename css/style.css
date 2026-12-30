@@ -4357,3 +4357,47 @@ tr:hover td {
         font-size: 28px;
     }
 }
+
+/* =====================================
+   CENTRADO DEL HISTORIAL OFICIAL
+===================================== */
+
+#page-admin-estadisticas .admin-player-panel {
+    width: min(1100px, 92%);
+    max-width: 1100px;
+    margin: 35px auto;
+    box-sizing: border-box;
+}
+
+#page-admin-estadisticas #match-history-container {
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+#match-history-content {
+    width: 100%;
+    overflow-x: auto;
+    margin: 25px auto 0;
+}
+
+.match-history-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.match-history-table th,
+.match-history-table td {
+    padding: 14px 12px;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    #page-admin-estadisticas #match-history-container {
+        padding: 15px 5px;
+    }
+}

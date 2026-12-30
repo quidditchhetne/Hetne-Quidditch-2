@@ -832,3 +832,159 @@ if (adminLogoutButton) {
         adminLogoutButton.textContent = "✦ CERRAR SESIÓN";
     });
 }
+
+/* =====================================
+   RULETA OFICIAL DE PARTIDOS · SUPABASE
+===================================== */
+
+const matchButton = document.querySelector(
+    "#page-ruleta-partidos .roulette-spin-btn"
+);
+
+const matchWheel = document.querySelector(
+    "#page-ruleta-partidos .roulette-number-wheel"
+);
+
+const matchNumber = document.querySelector(
+    "#match-result .result-number"
+);
+
+const matchMessage = document.querySelector(
+    "#match-result .result-message"
+);
+
+const matchPlayerId = document.getElementById("match-player-id");
+const matchPlayerPin = document.getElementById("match-player-pin");
+
+let matchRotation = 0;
+let matchSpinning = false;
+let matchCountdown = null;
+
+function startMatchCountdown(seconds) {
+
+    if (matchCountdown) {
+        clearInterval(matchCountdown);
+    }
+
+    let remaining = seconds;
+
+    const updateMessage = () => {
+        const minutes = Math.floor(remaining / 60);
+        const secs = remaining % 60;
+
+        matchMessage.textContent =
+            `Siguiente tirada disponible en ${minutes}:${String(secs).padStart(2, "0")}`;
+
+        if (remaining <= 0) {
+            clearInterval(matchCountdown);
+            matchCountdown = null;
+            matchMessage.textContent = "Ya puedes volver a tirar.";
+            matchButton.disabled = false;
+            matchButton.textContent = "✦ GIRAR RULETA ✦";
+        }
+
+        remaining--;
+    };
+
+    updateMessage();
+    matchCountdown = setInterval(updateMessage, 1000);
+}
+
+if (matchButton && matchWheel && matchNumber) {
+
+    matchButton.addEventListener("click", async () => {
+
+        if (matchSpinning) return;
+
+        const playerCode = matchPlayerId.value.trim().toUpperCase();
+        const pin = matchPlayerPin.value.trim();
+
+        if (!playerCode || !/^\d{6}$/.test(pin)) {
+            matchMessage.textContent =
+                "Introduce tu identificador y tu PIN de 6 cifras.";
+            return;
+        }
+
+        matchSpinning = true;
+        matchButton.disabled = true;
+        matchButton.textContent = "COMPROBANDO...";
+        matchMessage.textContent = "Verificando identidad...";
+
+        try {
+
+            const { data, error } = await hetneSupabase.rpc(
+                "roll_match_d20",
+                {
+                    p_player_code: playerCode,
+                    p_pin: pin
+                }
+            );
+
+            if (error) throw error;
+
+            if (!data.success) {
+
+                matchMessage.textContent = data.message;
+
+                if (data.seconds_remaining) {
+                    startMatchCountdown(data.seconds_remaining);
+                }
+
+                return;
+            }
+
+            const result = data.result_number;
+            const numberAngle = (result - 1) * 18;
+
+            const currentAngle = (
+                (matchRotation % 360) + 360
+            ) % 360;
+
+            const correction = (
+                360 - numberAngle - currentAngle + 360
+            ) % 360;
+
+            matchRotation += 360 * 5 + correction;
+
+            matchWheel.style.transition =
+                "transform 5s cubic-bezier(0.12, 0.75, 0.15, 1)";
+
+            matchWheel.style.transform =
+                `rotate(${matchRotation}deg)`;
+
+            matchButton.textContent = "TIRADA REALIZADA";
+
+            setTimeout(() => {
+
+                matchNumber.textContent = result;
+
+                matchMessage.textContent =
+                    `${data.character_name} · ${data.house} · Dorsal ${data.dorsal} · ${data.position}`;
+
+                matchPlayerPin.value = "";
+
+                startMatchCountdown(180);
+
+                matchSpinning = false;
+
+            }, 5100);
+
+        } catch (error) {
+
+            console.error("Error en la ruleta:", error);
+
+            matchMessage.textContent =
+                "No se pudo realizar la tirada. Inténtalo de nuevo.";
+
+            matchButton.disabled = false;
+            matchButton.textContent = "✦ GIRAR RULETA ✦";
+
+        } finally {
+
+            matchSpinning = false;
+
+        }
+
+    });
+
+}

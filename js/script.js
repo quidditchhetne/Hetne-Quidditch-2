@@ -760,45 +760,16 @@ if (loginForm) {
         try {
             let session = null;
 
-            if (username.includes("@")) {
-                // Acceso de administradora mediante su correo
-                const { data, error } =
-                    await hetneSupabase.auth.signInWithPassword({
-                        email: username,
-                        password
-                    });
+            const { data, error } = await hetneSupabase.auth.signInWithPassword({
+    email: username,
+    password: password
+});
 
-                if (error || !data.session) {
-                    throw new Error("Usuario o contraseña incorrectos.");
-                }
+if (error || !data.session) {
+    throw new Error("Usuario o contraseña incorrectos.");
+}
 
-                session = data.session;
-
-            } else {
-                // Acceso de capitanes mediante nombre de usuario
-                const { data, error } =
-                    await hetneSupabase.functions.invoke("captain-login", {
-                        body: { username, password }
-                    });
-
-                if (error || !data?.success || !data.session) {
-                    throw new Error(
-                        data?.error || "Usuario o contraseña incorrectos."
-                    );
-                }
-
-                const { data: sessionData, error: sessionError } =
-                    await hetneSupabase.auth.setSession({
-                        access_token: data.session.access_token,
-                        refresh_token: data.session.refresh_token
-                    });
-
-                if (sessionError || !sessionData.session) {
-                    throw new Error("No se pudo iniciar la sesión.");
-                }
-
-                session = sessionData.session;
-            }
+session = data.session;
 
             // Guardar sesión mediante Supabase
             // Acceso correcto

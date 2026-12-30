@@ -4401,3 +4401,73 @@ tr:hover td {
         padding: 15px 5px;
     }
 }
+
+/* =====================================
+   FILTROS DEL HISTORIAL DE TIRADAS
+===================================== */
+
+.match-history-filters {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr 1.2fr auto;
+    gap: 12px;
+    width: 100%;
+    margin: 25px auto;
+    align-items: center;
+}
+
+.match-history-filters input,
+.match-history-filters select {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 15px;
+    box-sizing: border-box;
+
+    background: #0a1119;
+    color: #e5c783;
+
+    border: 1px solid rgba(201, 164, 94, 0.5);
+    border-radius: 6px;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+}
+
+.match-history-filters input::placeholder {
+    color: #aaa;
+}
+
+.match-history-filters input:focus,
+.match-history-filters select:focus {
+    outline: none;
+    border-color: #e5c783;
+    box-shadow: 0 0 10px rgba(229, 199, 131, 0.15);
+}
+
+.match-history-filters button {
+    padding: 13px 16px;
+    background: linear-gradient(135deg, #171717, #252016);
+    color: #d6b96c;
+    border: 1px solid #a88b4a;
+    border-radius: 5px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.match-history-filters button:hover {
+    background: #d6b96c;
+    color: #101010;
+}
+
+@media (max-width: 850px) {
+    .match-history-filters {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    .match-history-filters {
+        grid-template-columns: 1fr;
+    }
+}

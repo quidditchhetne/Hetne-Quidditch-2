@@ -988,3 +988,102 @@ if (matchButton && matchWheel && matchNumber) {
     });
 
 }
+
+/* =====================================
+   REGISTRO DE JUGADORES · HETNE
+===================================== */
+
+const playerRegistrationForm = document.getElementById(
+    "player-registration-form"
+);
+
+if (playerRegistrationForm) {
+
+    const registrationButton = playerRegistrationForm.querySelector(
+        'button[type="submit"]'
+    );
+
+    const registrationMessage = document.createElement("div");
+
+    registrationMessage.className = "admin-form-preview";
+    registrationMessage.style.display = "none";
+
+    playerRegistrationForm.appendChild(registrationMessage);
+
+    playerRegistrationForm.addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        const characterName = document.getElementById("player-name").value.trim();
+        const house = document.getElementById("player-house").value;
+        const dorsal = document.getElementById("player-number").value.trim();
+        const position = document.getElementById("player-position").value;
+
+        if (!/^\d{2}$/.test(dorsal)) {
+            alert("El dorsal debe tener exactamente dos cifras.");
+            return;
+        }
+
+        registrationButton.disabled = true;
+        registrationButton.textContent = "REGISTRANDO...";
+        registrationMessage.style.display = "block";
+        registrationMessage.textContent = "Creando ficha del jugador...";
+
+        try {
+
+            const { data, error } = await hetneSupabase.rpc(
+                "register_player_with_pin",
+                {
+                    p_character_name: characterName,
+                    p_house: house,
+                    p_dorsal: dorsal,
+                    p_position: position
+                }
+            );
+
+            if (error) throw error;
+
+            if (!data || !data.success) {
+                throw new Error("No se pudo completar el registro.");
+            }
+
+            registrationMessage.innerHTML = "";
+
+            const title = document.createElement("strong");
+            title.textContent = "✦ JUGADOR REGISTRADO ✦";
+
+            const code = document.createElement("p");
+            code.textContent = `Identificador: ${data.player_code}`;
+
+            const pin = document.createElement("p");
+            pin.textContent = `PIN PERSONAL: ${data.pin}`;
+
+            const warning = document.createElement("p");
+            warning.textContent =
+                "Guarda estos datos y entrégaselos al jugador de forma privada. El PIN no volverá a mostrarse.";
+
+            registrationMessage.append(title, code, pin, warning);
+
+            playerRegistrationForm.reset();
+
+            document.querySelector(
+                ".admin-form-preview strong"
+            ).textContent = "Se generará automáticamente";
+
+        } catch (error) {
+
+            console.error("Error al registrar jugador:", error);
+
+            registrationMessage.textContent =
+                error.message || "No se pudo registrar al jugador.";
+
+        } finally {
+
+            registrationButton.disabled = false;
+            registrationButton.textContent = "✦ REGISTRAR JUGADOR ✦";
+
+        }
+
+    });
+
+}

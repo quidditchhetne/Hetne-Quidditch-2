@@ -981,6 +981,60 @@
     </div>
 
 </div>
+
+<!-- GESTIÓN DE BUSCASNITCH -->
+
+<div class="admin-player-panel snitch-admin-panel">
+
+    <div class="admin-panel-heading">
+        <span class="eyebrow">COMPETICIÓN OFICIAL</span>
+        <h2>Gestión de BuscaSnitch</h2>
+        <p>Organiza los enfrentamientos oficiales entre buscadores.</p>
+    </div>
+
+    <form id="snitch-admin-form">
+
+        <div class="admin-form-grid">
+
+            <div class="admin-form-field">
+                <label for="snitch-home-house">Casa local</label>
+                <select id="snitch-home-house" required>
+                    <option value="">Seleccionar casa</option>
+                    <option value="GRY">Gryffindor</option>
+                    <option value="SLY">Slytherin</option>
+                    <option value="RAV">Ravenclaw</option>
+                    <option value="HUF">Hufflepuff</option>
+                </select>
+            </div>
+
+            <div class="admin-form-field">
+                <label for="snitch-away-house">Casa visitante</label>
+                <select id="snitch-away-house" required>
+                    <option value="">Seleccionar casa</option>
+                    <option value="GRY">Gryffindor</option>
+                    <option value="SLY">Slytherin</option>
+                    <option value="RAV">Ravenclaw</option>
+                    <option value="HUF">Hufflepuff</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div id="snitch-admin-message" class="admin-form-preview">
+            Selecciona las dos casas para preparar el enfrentamiento.
+        </div>
+
+        <div class="admin-form-footer">
+            <span>Se generará un tablero compartido de 5 × 5.</span>
+
+            <button type="submit" class="admin-submit-btn" id="snitch-create-match">
+                ✦ CREAR PARTIDO ✦
+            </button>
+        </div>
+
+    </form>
+
+</div>
       
 <div class="admin-status-section">
 

@@ -1361,3 +1361,80 @@ if (snitchBoard && snitchStartButton && snitchGameMessage && snitchAttemptCount)
 
     snitchStartButton.addEventListener("click", startSnitchSearch);
 }
+
+/* =====================================
+   BUSCASNITCH · CREACIÓN DE PARTIDOS
+===================================== */
+
+const snitchAdminForm = document.getElementById("snitch-admin-form");
+
+if (snitchAdminForm) {
+
+    const homeHouse = document.getElementById("snitch-home-house");
+    const awayHouse = document.getElementById("snitch-away-house");
+    const adminMessage = document.getElementById("snitch-admin-message");
+    const createButton = document.getElementById("snitch-create-match");
+
+    const houseNames = {
+        GRY: "Gryffindor",
+        SLY: "Slytherin",
+        RAV: "Ravenclaw",
+        HUF: "Hufflepuff"
+    };
+
+    snitchAdminForm.addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        const home = homeHouse.value;
+        const away = awayHouse.value;
+
+        if (!home || !away) {
+            adminMessage.textContent = "Selecciona las dos casas.";
+            return;
+        }
+
+        if (home === away) {
+            adminMessage.textContent =
+                "No puedes enfrentar a una casa contra sí misma.";
+            return;
+        }
+
+        createButton.disabled = true;
+        createButton.textContent = "CREANDO PARTIDO...";
+        adminMessage.textContent = "Preparando el campo de búsqueda...";
+
+        try {
+
+            const { data, error } = await hetneSupabase.rpc(
+                "create_snitch_match",
+                {
+                    p_home_house: home,
+                    p_away_house: away
+                }
+            );
+
+            if (error) throw error;
+
+            adminMessage.textContent =
+                `¡Partido creado! ${houseNames[home]} contra ${houseNames[away]}. El tablero compartido ya está preparado.`;
+
+            snitchAdminForm.reset();
+
+        } catch (error) {
+
+            console.error("Error creando partido BuscaSnitch:", error);
+
+            adminMessage.textContent =
+                error.message || "No se pudo crear el partido.";
+
+        } finally {
+
+            createButton.disabled = false;
+            createButton.textContent = "✦ CREAR PARTIDO ✦";
+
+        }
+
+    });
+
+}

@@ -1315,13 +1315,27 @@
 <p>Consulta y compara el rendimiento de cada jugador durante la competición.</p>
         </div>
 
-        <div class="admin-activity-empty">
-            <span>✦</span>
-            <h3>Consulta de jugadores</h3>
-<p>Selecciona un jugador para consultar su trayectoria y sus estadísticas individuales.</p>
-        </div>
+        <div class="admin-activity-empty" id="match-history-container">
 
+    <div class="admin-panel-heading">
+        <span class="eyebrow">REGISTRO OFICIAL</span>
+        <h2>Historial de tiradas</h2>
+        <p>Últimos 100 lanzamientos realizados en partidos oficiales.</p>
     </div>
+
+    <button
+        type="button"
+        class="admin-submit-btn"
+        id="refresh-match-history"
+    >
+        ✦ ACTUALIZAR HISTORIAL ✦
+    </button>
+
+    <div id="match-history-content">
+        <p>El historial aparecerá aquí.</p>
+    </div>
+
+</div>
 
 </section>
     

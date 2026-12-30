@@ -862,6 +862,48 @@
       <span class="snitch-board-size">5 × 5</span>
     </div>
 
+<div class="snitch-player-login">
+
+    <p class="eyebrow">IDENTIFICACIÓN DEL BUSCADOR</p>
+
+    <div class="admin-form-grid">
+
+        <div class="admin-form-field">
+            <label for="snitch-player-code">Código de jugador</label>
+            <input
+                type="text"
+                id="snitch-player-code"
+                placeholder="Ej. RAV-001"
+                autocomplete="off"
+                required
+            >
+        </div>
+
+        <div class="admin-form-field">
+            <label for="snitch-player-pin">PIN personal</label>
+            <input
+                type="password"
+                id="snitch-player-pin"
+                placeholder="PIN de 6 cifras"
+                inputmode="numeric"
+                maxlength="6"
+                autocomplete="off"
+                required
+            >
+        </div>
+
+    </div>
+
+    <button type="button" id="snitch-player-access">
+        ✦ ACCEDER AL PARTIDO ✦
+    </button>
+
+    <p id="snitch-player-message">
+        Introduce tus datos para acceder al tablero compartido.
+    </p>
+
+</div>
+    
     <p id="snitch-game-message">
       Pulsa «Comenzar búsqueda» para empezar.
     </p>

@@ -729,7 +729,9 @@
     
 <div class="roulette-detail-frame match-frame">
 <div class="match-player-identification">
-    <label for="match-player-id">IDENTIFICADOR DEL JUGADOR</label>
+    <label for="match-player-id">
+        IDENTIFICADOR DEL JUGADOR
+    </label>
 
     <input
         type="text"
@@ -739,7 +741,23 @@
         autocomplete="off"
     >
 
-    <p>Introduce tu identificador personal para participar.</p>
+    <label for="match-player-pin">
+        PIN PERSONAL DE 6 CIFRAS
+    </label>
+
+    <input
+        type="password"
+        id="match-player-pin"
+        placeholder="Introduce tu PIN"
+        maxlength="6"
+        inputmode="numeric"
+        pattern="[0-9]{6}"
+        autocomplete="off"
+    >
+
+    <p>
+        Introduce tu identificador y tu PIN personal para participar.
+    </p>
 </div>
     <div class="roulette-machine match-machine">
 

@@ -1280,7 +1280,7 @@ if (clearHistoryFilters) {
 }
 
 /* =====================================
-   BUSCASNITCH · MINIJUEGO 5 × 5
+   BUSCASNITCH · TABLERO COMPARTIDO
 ===================================== */
 
 const snitchBoard = document.getElementById("snitch-board");
@@ -1288,21 +1288,41 @@ const snitchStartButton = document.getElementById("snitch-start-btn");
 const snitchGameMessage = document.getElementById("snitch-game-message");
 const snitchAttemptCount = document.getElementById("snitch-attempt-count");
 
-if (snitchBoard && snitchStartButton && snitchGameMessage && snitchAttemptCount) {
+let snitchBoardBusy = false;
 
-    let hiddenSnitch = -1;
-    let discoveredCells = 0;
-    let snitchGameActive = false;
+const snitchHouseNames = {
+    GRY: "Gryffindor",
+    SLY: "Slytherin",
+    RAV: "Ravenclaw",
+    HUF: "Hufflepuff"
+};
 
-    function startSnitchSearch() {
+async function loadSharedSnitchBoard(boardData = null) {
 
-        hiddenSnitch = Math.floor(Math.random() * 25);
-        discoveredCells = 0;
-        snitchGameActive = true;
+    const session = window.hetneSnitchSession;
 
-        snitchAttemptCount.textContent = "0";
-        snitchGameMessage.textContent =
-            "La búsqueda ha comenzado. Elige una casilla.";
+    if (!session || !snitchBoard) return;
+
+    try {
+
+        if (!boardData) {
+
+            const { data, error } = await hetneSupabase.rpc(
+                "get_snitch_board",
+                {
+                    p_match_id: session.matchId,
+                    p_player_code: session.playerCode,
+                    p_pin: session.pin
+                }
+            );
+
+            if (error) throw error;
+
+            boardData = data;
+        }
+
+        const discovered = boardData.discovered_cells || [];
+        const foundCell = boardData.found_cell;
 
         snitchBoard.innerHTML = "";
 
@@ -1312,54 +1332,128 @@ if (snitchBoard && snitchStartButton && snitchGameMessage && snitchAttemptCount)
 
             cell.type = "button";
             cell.className = "snitch-cell";
-            cell.textContent = "✦";
-            cell.setAttribute("aria-label", `Casilla ${index + 1}, oculta`);
 
-            cell.addEventListener("click", () => {
+            const isDiscovered = discovered.includes(index);
+            const isSnitch = foundCell === index;
 
-                if (!snitchGameActive || cell.disabled) return;
+            if (isDiscovered) {
 
                 cell.disabled = true;
-                discoveredCells++;
 
-                snitchAttemptCount.textContent = discoveredCells;
-
-                if (index === hiddenSnitch) {
-
+                if (isSnitch) {
                     cell.textContent = "✧";
                     cell.classList.add("snitch-found");
-
-                    snitchGameMessage.textContent =
-                        `¡Has encontrado la Snitch Dorada en ${discoveredCells} casillas!`;
-
-                    snitchGameActive = false;
-                    snitchStartButton.textContent = "✦ VOLVER A JUGAR ✦";
-
                 } else {
-
                     cell.textContent = "·";
                     cell.classList.add("snitch-empty");
-
-                    if (discoveredCells === 25) {
-
-                        snitchGameMessage.textContent =
-                            "No has encontrado la Snitch. Inténtalo de nuevo.";
-
-                        snitchGameActive = false;
-
-                        snitchStartButton.textContent =
-                            "✦ INTENTAR DE NUEVO ✦";
-                    }
                 }
-            });
+
+            } else {
+
+                cell.textContent = "✦";
+                cell.setAttribute(
+                    "aria-label",
+                    `Casilla ${index + 1}, oculta`
+                );
+
+                cell.addEventListener("click", () => {
+                    searchSharedSnitchCell(index);
+                });
+            }
 
             snitchBoard.appendChild(cell);
         }
 
-        snitchStartButton.textContent = "✦ NUEVA BÚSQUEDA ✦";
-    }
+        snitchAttemptCount.textContent = discovered.length;
 
-    snitchStartButton.addEventListener("click", startSnitchSearch);
+        if (boardData.status === "finished") {
+
+            snitchGameMessage.textContent =
+                "¡La Snitch Dorada ya ha sido encontrada! El partido ha terminado.";
+
+            snitchStartButton.disabled = true;
+            snitchStartButton.textContent = "PARTIDO FINALIZADO";
+
+        } else {
+
+            snitchGameMessage.textContent =
+                `${snitchHouseNames[boardData.home_house]} contra ${snitchHouseNames[boardData.away_house]}. Elige una casilla.`;
+
+            snitchStartButton.disabled = false;
+            snitchStartButton.textContent = "✦ ACTUALIZAR TABLERO ✦";
+        }
+
+    } catch (error) {
+
+        console.error("Error cargando el tablero:", error);
+
+        snitchGameMessage.textContent =
+            "No se pudo actualizar el tablero.";
+
+    }
+}
+
+async function searchSharedSnitchCell(index) {
+
+    const session = window.hetneSnitchSession;
+
+    if (!session || snitchBoardBusy) return;
+
+    snitchBoardBusy = true;
+    snitchGameMessage.textContent = "Buscando en la casilla...";
+
+    try {
+
+        const { data, error } = await hetneSupabase.rpc(
+            "search_snitch_cell",
+            {
+                p_match_id: session.matchId,
+                p_player_code: session.playerCode,
+                p_pin: session.pin,
+                p_cell_index: index
+            }
+        );
+
+        if (error) throw error;
+
+        if (data.already_discovered) {
+
+            snitchGameMessage.textContent =
+                "Otro buscador ya había descubierto esa casilla.";
+
+        } else if (data.found_snitch) {
+
+            snitchGameMessage.textContent =
+                `¡${data.player_name} ha encontrado la Snitch Dorada!`;
+
+        } else {
+
+            snitchGameMessage.textContent =
+                "La Snitch no está en esta casilla.";
+        }
+
+        await loadSharedSnitchBoard();
+
+    } catch (error) {
+
+        console.error("Error buscando la Snitch:", error);
+
+        snitchGameMessage.textContent =
+            error.message || "No se pudo realizar la búsqueda.";
+
+    } finally {
+
+        snitchBoardBusy = false;
+
+    }
+}
+
+if (snitchStartButton) {
+
+    snitchStartButton.addEventListener("click", () => {
+        loadSharedSnitchBoard();
+    });
+
 }
 
 /* =====================================

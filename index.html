@@ -1004,11 +1004,15 @@
     <small>Añadir un nuevo integrante</small>
 </button>
 
-        <button type="button" class="admin-action-card">
-            <span>♜</span>
-            <strong>Jugadores registrados</strong>
-            <small>Consultar las fichas existentes</small>
-        </button>
+        <button
+    type="button"
+    class="admin-action-card"
+    onclick="showPage('admin-jugadores')"
+>
+    <span>♜</span>
+    <strong>Jugadores registrados</strong>
+    <small>Consultar las fichas existentes</small>
+</button>
 
        <button
     type="button"
@@ -1248,6 +1252,76 @@
     </div>
 
 </section>
+
+    <!-- JUGADORES REGISTRADOS -->
+
+<section class="page admin-detail-page" id="page-admin-jugadores">
+
+    <button class="roulette-back" onclick="showPage('administracion')">
+        ← VOLVER A ADMINISTRACIÓN
+    </button>
+
+    <div class="page-intro admin-page-intro">
+
+        <p class="eyebrow">CENTRO DE GESTIÓN · HETNE</p>
+
+        <h1>Jugadores registrados</h1>
+
+        <p>Consulta y administra las plantillas de Hogwarts Eternal.</p>
+
+    </div>
+
+    <div class="admin-player-panel">
+
+        <div class="admin-panel-heading">
+            <span class="eyebrow">BASE DE DATOS OFICIAL</span>
+            <h2>Directorio de jugadores</h2>
+            <p>Busca jugadores y filtra las plantillas por casa y posición.</p>
+        </div>
+
+        <div class="admin-form-grid">
+
+            <div class="admin-form-field">
+                <label for="registered-player-search">Buscar jugador</label>
+                <input
+                    type="text"
+                    id="registered-player-search"
+                    placeholder="Nombre o identificador..."
+                >
+            </div>
+
+            <div class="admin-form-field">
+                <label for="registered-player-house">Casa</label>
+                <select id="registered-player-house">
+                    <option value="">Todas las casas</option>
+                    <option value="GRY">Gryffindor</option>
+                    <option value="SLY">Slytherin</option>
+                    <option value="RAV">Ravenclaw</option>
+                    <option value="HUF">Hufflepuff</option>
+                </select>
+            </div>
+
+            <div class="admin-form-field">
+                <label for="registered-player-position">Posición</label>
+                <select id="registered-player-position">
+                    <option value="">Todas las posiciones</option>
+                    <option value="Cazador">Cazador</option>
+                    <option value="Golpeador">Golpeador</option>
+                    <option value="Guardián">Guardián</option>
+                    <option value="Buscador">Buscador</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div id="registered-player-list">
+            <p>Los jugadores aparecerán aquí.</p>
+        </div>
+
+    </div>
+
+</section>
+
     
 <!-- ==========================================
      ACCESO PRIVADO HETNE

@@ -1608,3 +1608,185 @@ if (snitchPlayerAccess) {
     });
 
 }
+
+/* =====================================
+   ADMINISTRACIÓN · JUGADORES REGISTRADOS
+===================================== */
+
+let registeredPlayers = [];
+
+const registeredPlayerList = document.getElementById(
+    "registered-player-list"
+);
+
+const registeredPlayerSearch = document.getElementById(
+    "registered-player-search"
+);
+
+const registeredPlayerHouse = document.getElementById(
+    "registered-player-house"
+);
+
+const registeredPlayerPosition = document.getElementById(
+    "registered-player-position"
+);
+
+const registeredHouseNames = {
+    GRY: "Gryffindor",
+    SLY: "Slytherin",
+    RAV: "Ravenclaw",
+    HUF: "Hufflepuff"
+};
+
+async function loadRegisteredPlayers() {
+
+    if (!registeredPlayerList) return;
+
+    registeredPlayerList.textContent = "Cargando jugadores...";
+
+    try {
+
+        const { data, error } = await hetneSupabase.rpc(
+            "get_registered_players"
+        );
+
+        if (error) throw error;
+
+        registeredPlayers = data || [];
+
+        renderRegisteredPlayers();
+
+    } catch (error) {
+
+        console.error("Error cargando jugadores:", error);
+
+        registeredPlayerList.textContent =
+            "No se pudieron cargar los jugadores. Comprueba tu sesión de administrador.";
+
+    }
+}
+
+function renderRegisteredPlayers() {
+
+    if (!registeredPlayerList) return;
+
+    const search = registeredPlayerSearch.value
+        .trim()
+        .toLowerCase();
+
+    const house = registeredPlayerHouse.value;
+    const position = registeredPlayerPosition.value;
+
+    const filtered = registeredPlayers.filter(player => {
+
+        const matchesSearch =
+            `${player.character_name} ${player.player_code}`
+                .toLowerCase()
+                .includes(search);
+
+        const matchesHouse =
+            !house || player.house === house;
+
+        const matchesPosition =
+            !position || player.player_position === position;
+
+        return matchesSearch && matchesHouse && matchesPosition;
+    });
+
+    registeredPlayerList.innerHTML = "";
+
+    const summary = document.createElement("p");
+    summary.textContent =
+        `Jugadores encontrados: ${filtered.length} de ${registeredPlayers.length}`;
+
+    registeredPlayerList.appendChild(summary);
+
+    if (filtered.length === 0) {
+
+        const empty = document.createElement("p");
+        empty.textContent = "No se encontraron jugadores.";
+        registeredPlayerList.appendChild(empty);
+        return;
+    }
+
+    const table = document.createElement("table");
+    table.className = "match-history-table";
+
+    table.innerHTML = `
+        <thead>
+            <tr>
+                <th>Jugador</th>
+                <th>Identificador</th>
+                <th>Casa</th>
+                <th>Dorsal</th>
+                <th>Posición</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    `;
+
+    const tbody = table.querySelector("tbody");
+
+    filtered.forEach(player => {
+
+        const row = document.createElement("tr");
+
+        const values = [
+            player.character_name,
+            player.player_code,
+            registeredHouseNames[player.house] || player.house,
+            player.dorsal,
+            player.player_position,
+            player.status === "authorized"
+                ? "Autorizado"
+                : player.status === "pending"
+                    ? "Pendiente"
+                    : "Inactivo"
+        ];
+
+        values.forEach(value => {
+
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+
+        });
+
+        tbody.appendChild(row);
+
+    });
+
+    registeredPlayerList.appendChild(table);
+}
+
+if (registeredPlayerList) {
+
+    registeredPlayerSearch.addEventListener(
+        "input",
+        renderRegisteredPlayers
+    );
+
+    registeredPlayerHouse.addEventListener(
+        "change",
+        renderRegisteredPlayers
+    );
+
+    registeredPlayerPosition.addEventListener(
+        "change",
+        renderRegisteredPlayers
+    );
+
+    const originalShowPage = showPage;
+
+    showPage = async function(name) {
+
+        await originalShowPage(name);
+
+        if (name === "admin-jugadores") {
+            await loadRegisteredPlayers();
+        }
+
+    };
+
+}

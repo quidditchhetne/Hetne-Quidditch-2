@@ -1805,3 +1805,30 @@ if (registeredPlayerList) {
     };
 
 }
+
+/* =====================================
+   FICHA INDIVIDUAL DEL JUGADOR
+===================================== */
+
+async function openRegisteredPlayerProfile(playerId) {
+
+    const player = registeredPlayers.find(
+        item => item.id === playerId
+    );
+
+    if (!player) {
+        alert("No se ha encontrado la ficha del jugador.");
+        return;
+    }
+
+    const details = [
+        `Nombre: ${player.character_name}`,
+        `Identificador: ${player.player_code}`,
+        `Casa: ${registeredHouseNames[player.house] || player.house}`,
+        `Dorsal: ${player.dorsal}`,
+        `Posición: ${player.player_position}`,
+        `Estado: ${player.status}`
+    ].join("\n");
+
+    alert(details);
+}

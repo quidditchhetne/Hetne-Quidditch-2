@@ -1721,6 +1721,7 @@ function renderRegisteredPlayers() {
                 <th>Dorsal</th>
                 <th>Posición</th>
                 <th>Estado</th>
+                <th>Acciones</th>
             </tr>
         </thead>
         <tbody></tbody>
@@ -1732,6 +1733,20 @@ function renderRegisteredPlayers() {
 
         const row = document.createElement("tr");
 
+       const actionCell = document.createElement("td");
+
+const viewButton = document.createElement("button");
+viewButton.type = "button";
+viewButton.className = "admin-submit-btn";
+viewButton.textContent = "VER FICHA";
+
+viewButton.addEventListener("click", () => {
+    openRegisteredPlayerProfile(player.id);
+});
+
+actionCell.appendChild(viewButton);
+row.appendChild(actionCell);
+       
         const values = [
             player.character_name,
             player.player_code,

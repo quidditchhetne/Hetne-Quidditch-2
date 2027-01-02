@@ -1733,19 +1733,7 @@ function renderRegisteredPlayers() {
 
         const row = document.createElement("tr");
 
-       const actionCell = document.createElement("td");
-
-const viewButton = document.createElement("button");
-viewButton.type = "button";
-viewButton.className = "admin-submit-btn";
-viewButton.textContent = "VER FICHA";
-
-viewButton.addEventListener("click", () => {
-    openRegisteredPlayerProfile(player.id);
-});
-
-actionCell.appendChild(viewButton);
-row.appendChild(actionCell);
+       
        
         const values = [
             player.character_name,
@@ -1767,7 +1755,20 @@ row.appendChild(actionCell);
             row.appendChild(cell);
 
         });
+const actionCell = document.createElement("td");
 
+const viewButton = document.createElement("button");
+viewButton.type = "button";
+viewButton.className = "admin-submit-btn";
+viewButton.textContent = "VER FICHA";
+
+viewButton.addEventListener("click", () => {
+    openRegisteredPlayerProfile(player.id);
+});
+
+actionCell.appendChild(viewButton);
+row.appendChild(actionCell);
+       
         tbody.appendChild(row);
 
     });

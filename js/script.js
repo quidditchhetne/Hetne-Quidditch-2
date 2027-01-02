@@ -1822,6 +1822,8 @@ async function openRegisteredPlayerProfile(playerId) {
         return;
     }
 
+currentProfilePlayerId = player.id;
+   
     document.getElementById("profile-player-name").textContent =
         player.character_name;
 
@@ -1861,3 +1863,105 @@ async function openRegisteredPlayerProfile(playerId) {
 
     await showPage("admin-ficha");
 }
+
+/* =====================================
+   GESTIÓN DE JUGADORES · ADMIN
+===================================== */
+
+let currentProfilePlayerId = null;
+
+document.getElementById("profile-edit-player")
+    ?.addEventListener("click", async () => {
+
+        const player = registeredPlayers.find(
+            item => item.id === currentProfilePlayerId
+        );
+
+        if (!player) return;
+
+        const name = prompt("Nombre del jugador:", player.character_name);
+        if (name === null) return;
+
+        const dorsal = prompt("Dorsal:", player.dorsal);
+        if (dorsal === null) return;
+
+        const house = prompt(
+            "Casa (GRY, SLY, RAV o HUF):",
+            player.house
+        );
+        if (house === null) return;
+
+        const position = prompt(
+            "Posición (Cazador, Golpeador, Guardián o Buscador):",
+            player.player_position
+        );
+        if (position === null) return;
+
+        const { error } = await hetneSupabase.rpc(
+            "admin_update_player",
+            {
+                p_player_id: player.id,
+                p_character_name: name,
+                p_house: house.toUpperCase(),
+                p_dorsal: dorsal,
+                p_position: position,
+                p_status: player.status
+            }
+        );
+
+        if (error) {
+            alert("No se pudo editar el jugador: " + error.message);
+            return;
+        }
+
+        alert("Jugador actualizado correctamente.");
+
+        await loadRegisteredPlayers();
+        await openRegisteredPlayerProfile(player.id);
+    });
+
+
+document.getElementById("profile-toggle-status")
+    ?.addEventListener("click", async () => {
+
+        const player = registeredPlayers.find(
+            item => item.id === currentProfilePlayerId
+        );
+
+        if (!player) return;
+
+        const newStatus =
+            player.status === "authorized"
+                ? "inactive"
+                : "authorized";
+
+        const confirmation = confirm(
+            newStatus === "inactive"
+                ? "¿Quieres desactivar a este jugador?"
+                : "¿Quieres autorizar a este jugador?"
+        );
+
+        if (!confirmation) return;
+
+        const { error } = await hetneSupabase.rpc(
+            "admin_update_player",
+            {
+                p_player_id: player.id,
+                p_character_name: player.character_name,
+                p_house: player.house,
+                p_dorsal: player.dorsal,
+                p_position: player.player_position,
+                p_status: newStatus
+            }
+        );
+
+        if (error) {
+            alert("No se pudo cambiar el estado: " + error.message);
+            return;
+        }
+
+        alert("Estado actualizado correctamente.");
+
+        await loadRegisteredPlayers();
+        await openRegisteredPlayerProfile(player.id);
+    });

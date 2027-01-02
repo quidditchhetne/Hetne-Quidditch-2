@@ -1822,14 +1822,42 @@ async function openRegisteredPlayerProfile(playerId) {
         return;
     }
 
-    const details = [
-        `Nombre: ${player.character_name}`,
-        `Identificador: ${player.player_code}`,
-        `Casa: ${registeredHouseNames[player.house] || player.house}`,
-        `Dorsal: ${player.dorsal}`,
-        `Posición: ${player.player_position}`,
-        `Estado: ${player.status}`
-    ].join("\n");
+    document.getElementById("profile-player-name").textContent =
+        player.character_name;
 
-    alert(details);
+    document.getElementById("profile-player-code").textContent =
+        `Identificador: ${player.player_code}`;
+
+    document.getElementById("profile-player-house").textContent =
+        registeredHouseNames[player.house] || player.house;
+
+    document.getElementById("profile-player-number").textContent =
+        player.dorsal || "—";
+
+    document.getElementById("profile-player-position").textContent =
+        player.player_position || "—";
+
+    document.getElementById("profile-player-status").textContent =
+        player.status === "authorized"
+            ? "Autorizado"
+            : player.status === "pending"
+                ? "Pendiente"
+                : "Inactivo";
+
+    document.getElementById("profile-player-matches").textContent =
+        player.matches_played ?? "0";
+
+    document.getElementById("profile-player-goals").textContent =
+        player.goals ?? "0";
+
+    document.getElementById("profile-player-assists").textContent =
+        player.assists ?? "0";
+
+    document.getElementById("profile-player-interceptions").textContent =
+        player.interceptions ?? "0";
+
+    document.getElementById("profile-player-sanctions").textContent =
+        player.sanctions ?? "0";
+
+    await showPage("admin-ficha");
 }
